@@ -1,0 +1,179 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TranziLink — Choix du profil</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#16324A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E8F2FF',
+        'on-primary-container': '#16324A',
+        'secondary': '#B45000',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFEEE0',
+        'on-secondary-container': '#693C00',
+        'amazon-orange': '#FF9900',
+        'on-amazon-orange': '#16324A',
+        'snap-yellow': '#FFFC00',
+        'on-snap-yellow': '#16324A',
+        'snap-soft': '#FFF59D',
+        'on-snap-soft': '#16324A',
+        'surface': '#F6F8FA',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#EFF3F6',
+        'surface-container': '#E4EBF0',
+        'surface-container-high': '#D8E2EA',
+        'on-surface': '#16324A',
+        'on-surface-variant': '#47617B',
+        'outline': '#60748B',
+        'outline-variant': '#D0DCE6',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '14px',
+        'lg': '18px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[884px]" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <main class="min-h-[884px] max-w-md mx-auto px-gutter-lg pt-gutter-lg pb-gutter-xl flex flex-col justify-between gap-gutter-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Top Bar: Back + Step 2/3 + Skip -->
+    <header class="flex items-center justify-between gap-gutter-md">
+      <button type="button" aria-label="Retour" class="w-10 h-10 rounded-full bg-surface-container-lowest border border-outline-variant flex items-center justify-center text-primary">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+      </button>
+      <div class="flex items-center gap-1.5">
+        <span class="w-2.5 h-2 rounded-full bg-amazon-orange"></span>
+        <span class="w-8 h-2 rounded-full bg-primary"></span>
+        <span class="w-2.5 h-2 rounded-full bg-outline-variant"></span>
+      </div>
+      <a href="#" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant hover:text-primary">Passer</a>
+    </header>
+
+    <!-- Role Selection -->
+    <section class="flex flex-col gap-gutter-lg my-auto">
+      <div class="flex flex-col gap-gutter-xs">
+        <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-on-surface text-balance">
+          Quel est votre rôle sur TranziLink ?
+        </h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+          Nous adaptons votre tableau de bord selon votre activité.
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-gutter-md">
+        <!-- Selected Option: E-commerçant -->
+        <button type="button" class="w-full text-left rounded-xl bg-surface-container-lowest border-2 border-primary p-gutter-lg shadow-sm flex items-start gap-gutter-md">
+          <span class="w-12 h-12 rounded-lg bg-snap-yellow text-on-snap-yellow flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">storefront</span>
+          </span>
+          <div class="flex-1 flex flex-col gap-1">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">E-commerçant / Importateur</span>
+              <span class="material-symbols-outlined text-primary" aria-hidden="true">check_circle</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+              Je compare les transitaires, réserve mon fret et suis mes colis en temps réel.
+            </p>
+          </div>
+        </button>
+
+        <!-- Option 2: Transitaire PME -->
+        <button type="button" class="w-full text-left rounded-xl bg-surface-container-lowest border border-outline-variant p-gutter-lg flex items-start gap-gutter-md hover:border-primary">
+          <span class="w-12 h-12 rounded-lg bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">directions_boat</span>
+          </span>
+          <div class="flex-1 flex flex-col gap-1">
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Transitaire PME</span>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+              Je publie mes tarifs par corridor et reçois des demandes de devis qualifiées.
+            </p>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- Primary CTA -->
+    <footer>
+      <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full rounded-full bg-snap-yellow text-on-snap-yellow py-3.5 font-label text-label-lg hover:bg-snap-soft transition-colors duration-state-change">
+        <span data-design-text-token="label-lg">Continuer</span>
+      </button>
+    </footer>
+  </main>
+
+
+</body></html>

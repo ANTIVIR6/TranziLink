@@ -1,0 +1,182 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TranziLink Mobile — Carte &amp; Détail Transitaire</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#16324A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E8F2FF',
+        'on-primary-container': '#16324A',
+        'secondary': '#B45000',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFEEE0',
+        'on-secondary-container': '#693C00',
+        'amazon-orange': '#FF9900',
+        'on-amazon-orange': '#16324A',
+        'snap-yellow': '#FFFC00',
+        'on-snap-yellow': '#16324A',
+        'snap-soft': '#FFF59D',
+        'on-snap-soft': '#16324A',
+        'surface': '#F6F8FA',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#EFF3F6',
+        'surface-container': '#E4EBF0',
+        'surface-container-high': '#D8E2EA',
+        'on-surface': '#16324A',
+        'on-surface-variant': '#47617B',
+        'outline': '#60748B',
+        'outline-variant': '#D0DCE6',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '14px',
+        'lg': '18px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[884px]" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <div class="min-h-[884px] max-w-md mx-auto bg-surface-container-low flex flex-col justify-between relative overflow-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Stylized Corridor Map Background -->
+    <svg aria-hidden="true" viewBox="0 0 390 640" class="absolute inset-0 w-full h-full object-cover pointer-events-none">
+      <rect width="390" height="640" fill="#EFF3F6"></rect>
+      <path d="M0 180 L390 120 M0 320 L390 360 M80 0 L140 640 M260 0 L220 640" stroke="#D0DCE6" stroke-width="10" fill="none"></path>
+      <path d="M110 90 Q175 240 230 390" stroke="#FF9900" stroke-width="4" stroke-dasharray="8 6" fill="none"></path>
+    </svg>
+
+    <!-- Top Bar + Search -->
+    <header class="relative z-10 p-gutter-md flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <button type="button" aria-label="Retour" class="w-10 h-10 rounded-full bg-surface-container-lowest border border-outline-variant shadow-sm flex items-center justify-center text-primary">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+        </button>
+        <h1 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface bg-surface-container-lowest px-gutter-md py-1.5 rounded-full border border-outline-variant shadow-sm">Hubs &amp; Transitaires</h1>
+        <button type="button" aria-label="Options" class="w-10 h-10 rounded-full bg-surface-container-lowest border border-outline-variant shadow-sm flex items-center justify-center text-primary">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">more_vert</span>
+        </button>
+      </div>
+
+      <div class="relative flex items-center">
+        <span aria-hidden="true" class="material-symbols-outlined absolute left-4 text-on-surface-variant">search</span>
+        <input type="search" value="Port de l&#39;Amitié, Nouakchott" aria-label="Rechercher un hub ou transitaire" class="w-full rounded-full bg-surface-container-lowest border border-outline-variant pl-11 pr-gutter-md py-3 font-body text-body-md text-on-surface shadow-sm focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+      </div>
+    </header>
+
+    <!-- Map Pins -->
+    <div class="relative z-10 flex-1 flex items-center justify-center pointer-events-none">
+      <div class="relative w-64 h-64">
+        <div class="absolute top-4 left-6 flex flex-col items-center">
+          <span class="px-2.5 py-1 rounded-full bg-snap-yellow text-on-snap-yellow font-label text-label-sm shadow-md">Atlantique Transit</span>
+          <span class="w-4 h-4 rounded-full bg-primary border-2 border-surface-container-lowest mt-1"></span>
+        </div>
+        <div class="absolute bottom-16 right-4 flex flex-col items-center">
+          <span class="px-2.5 py-1 rounded-full bg-surface-container-lowest text-primary font-label text-label-sm border border-outline-variant shadow-sm">Sahel Cargo</span>
+          <span class="w-3.5 h-3.5 rounded-full bg-amazon-orange border-2 border-surface-container-lowest mt-1"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Sheet Card (inspired by Reference 1) -->
+    <section aria-label="Détail du transitaire sélectionné" class="relative z-10 rounded-t-xl bg-surface-container-lowest border-t border-outline-variant p-gutter-lg shadow-xl flex flex-col gap-gutter-md">
+      <div class="w-10 h-1 rounded-full bg-outline-variant mx-auto"></div>
+
+      <div class="flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <img src="images/image_1.png" alt="Oumar Ould Sidibe" class="w-14 h-14 rounded-lg object-cover border border-outline-variant">
+          <div>
+            <div class="flex items-center gap-1">
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Atlantique Transit</h2>
+              <span class="material-symbols-outlined text-amazon-orange text-title-md" aria-hidden="true">verified</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-mono text-mono-sm text-on-surface-variant">19 200 MRU / m³ · Douane incluse</p>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">★ 4.9 (112 avis)</span>
+          </div>
+        </div>
+
+        <button type="button" aria-label="Appeler le transitaire" class="w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">call</span>
+        </button>
+      </div>
+
+      <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full rounded-full bg-snap-yellow text-on-snap-yellow py-3.5 font-label text-label-lg hover:bg-snap-soft transition-colors duration-state-change">
+        <span data-design-text-token="label-lg">Réserver cet espace fret</span>
+      </button>
+    </section>
+  </div>
+
+
+</body></html>

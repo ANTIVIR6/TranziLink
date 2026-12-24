@@ -1,1 +1,124 @@
 @import 'tailwindcss';
+
+/* TranziLink — Design System Stitch (Modern Marketplace Clarity)
+ * Règle d'or chromatique : zéro noir pur (#000000).
+ * Base sombre : Bleu Maritime (#16324A).
+ * Accents : Jaune Snap (#FFFC00) & Orange Amazon (#FF9900).
+ */
+@theme inline {
+  /* Palette de marque */
+  --color-primary: #16324a;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #e8f2ff;
+  --color-on-primary-container: #16324a;
+
+  --color-secondary: #b45000;
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #ffeee0;
+  --color-on-secondary-container: #693c00;
+
+  --color-amazon-orange: #ff9900;
+  --color-on-amazon-orange: #16324a;
+
+  --color-snap-yellow: #fffc00;
+  --color-on-snap-yellow: #16324a;
+  --color-snap-soft: #fff59d;
+  --color-on-snap-soft: #16324a;
+
+  /* Surfaces & contours */
+  --color-surface: #f6f8fa;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #eff3f6;
+  --color-surface-container: #e4ebf0;
+  --color-surface-container-high: #d8e2ea;
+
+  --color-on-surface: #16324a;
+  --color-on-surface-variant: #47617b;
+  --color-outline: #60748b;
+  --color-outline-variant: #d0dce6;
+
+  /* Sémantique */
+  --color-success: #15803d;
+  --color-on-success: #ffffff;
+  --color-success-container: #dcfce7;
+  --color-on-success-container: #14532d;
+
+  --color-warning: #b45309;
+  --color-on-warning: #ffffff;
+  --color-warning-container: #fef3c7;
+  --color-on-warning-container: #78350f;
+
+  --color-error: #ba1a1a;
+  --color-on-error: #ffffff;
+  --color-error-container: #ffdad6;
+  --color-on-error-container: #93000a;
+
+  /* Typographie */
+  --font-display: var(--font-red-hat-text), 'Red Hat Text', sans-serif;
+  --font-headline: var(--font-red-hat-text), 'Red Hat Text', sans-serif;
+  --font-title: var(--font-instrument-sans), 'Instrument Sans', sans-serif;
+  --font-body: var(--font-instrument-sans), 'Instrument Sans', sans-serif;
+  --font-label: var(--font-instrument-sans), 'Instrument Sans', sans-serif;
+  --font-mono: var(--font-red-hat-mono), 'Red Hat Mono', monospace;
+
+  /* Rayons (bordures arrondies) */
+  --radius-sm: 6px;
+  --radius-DEFAULT: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* Espacements métier */
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 56px;
+  --spacing-page-margin: 20px;
+
+  /* Ombres douces teintées bleu-ardoise (jamais de noir pur) */
+  --shadow-card: 0 2px 12px rgba(22, 50, 74, 0.06);
+  --shadow-pill: 0 10px 30px rgba(22, 50, 74, 0.14);
+  --shadow-float: 0 6px 20px rgba(22, 50, 74, 0.08);
+}
+
+/* Chiffres tabulaires obligatoires pour montants (MRU/FCFA), poids (kg) et volumes (m³) */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Icônes Material Symbols Outlined alignées avec les maquettes Stitch */
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+/* Micro-animations légères issues du design Stitch */
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0) rotate(2deg);
+  }
+}
+
+@keyframes floatReverse {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, 12px, 0) rotate(-2deg);
+  }
+}

@@ -1,0 +1,346 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TranziLink Pro Mobile — Abonnement &amp; Paiement</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#16324A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E8F2FF',
+        'on-primary-container': '#16324A',
+        'secondary': '#B45000',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFEEE0',
+        'on-secondary-container': '#693C00',
+        'amazon-orange': '#FF9900',
+        'on-amazon-orange': '#16324A',
+        'snap-yellow': '#FFFC00',
+        'on-snap-yellow': '#16324A',
+        'snap-soft': '#FFF59D',
+        'on-snap-soft': '#16324A',
+        'surface': '#F6F8FA',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#EFF3F6',
+        'surface-container': '#E4EBF0',
+        'surface-container-high': '#D8E2EA',
+        'on-surface': '#16324A',
+        'on-surface-variant': '#47617B',
+        'outline': '#60748B',
+        'outline-variant': '#D0DCE6',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '14px',
+        'lg': '18px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[884px]" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <div class="min-h-[884px] flex flex-col max-w-md mx-auto bg-surface pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Compact Mobile Header -->
+    <header class="w-full px-gutter-md pt-gutter-md">
+      <nav aria-label="Navigation mobile" class="rounded-full bg-primary text-on-primary px-gutter-md py-2.5 flex items-center justify-between gap-2 shadow-md">
+        <a href="#" class="flex items-center gap-2">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-snap-yellow text-on-snap-yellow">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">directions_boat</span>
+          </span>
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-on-primary">TranziLink Pro</span>
+        </a>
+        <img src="images/image_1.png" alt="Atlantique Transit" class="w-8 h-8 rounded-full object-cover border border-snap-yellow">
+      </nav>
+    </header>
+
+    <main class="flex-1 px-gutter-md py-gutter-lg flex flex-col gap-gutter-lg">
+      <!-- Title & Monthly/Annual Toggle -->
+      <section class="flex flex-col items-center text-center gap-gutter-sm">
+        <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-on-surface text-balance">
+          Abonnement Transitaire
+        </h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+          Passez en Premium Pro et recevez des demandes illimitées.
+        </p>
+
+        <div role="tablist" aria-label="Facturation" class="grid grid-cols-2 w-full rounded-full bg-surface-container-low border border-outline-variant p-1 gap-1 mt-1">
+          <button type="button" role="tab" aria-selected="false" data-billing="monthly" class="m-billing-tab rounded-full py-2 font-label text-label-sm text-on-surface-variant">
+            Mensuel
+          </button>
+          <button type="button" role="tab" aria-selected="true" data-billing="annual" class="m-billing-tab rounded-full bg-primary text-on-primary py-2 font-label text-label-sm inline-flex items-center justify-center gap-1.5">
+            <span>Annuel</span>
+            <span class="rounded-full bg-snap-yellow text-on-snap-yellow px-1.5 py-0.5 font-label text-label-sm">-20 %</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Premium Pro Card (Highlighted) -->
+      <article class="rounded-xl bg-primary text-on-primary border-2 border-amazon-orange p-gutter-lg flex flex-col gap-gutter-md shadow-md">
+        <div class="flex items-center justify-between gap-2">
+          <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-primary">Premium Pro</h2>
+          <span class="rounded-full bg-snap-yellow text-on-snap-yellow px-2.5 py-0.5 font-label text-label-sm">Recommandé</span>
+        </div>
+
+        <div>
+          <div class="flex items-baseline gap-1.5">
+            <span id="m-price-mru" data-design-text-token="headline-lg-mobile" class="font-mono text-headline-lg-mobile text-snap-yellow tabular-nums">11 900 MRU</span>
+            <span data-design-text-token="label-sm" class="font-body text-label-sm text-primary-container">/ mois</span>
+          </div>
+          <span id="m-price-fcfa" data-design-text-token="label-sm" class="font-mono text-label-sm text-primary-container tabular-nums">≈ 19 600 FCFA / mois</span>
+        </div>
+
+        <ul class="flex flex-col gap-2 pt-2 border-t border-outline">
+          <li class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-body-lg text-snap-yellow" aria-hidden="true">check_circle</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-primary">Tarifs &amp; devis illimités</span>
+          </li>
+          <li class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-body-lg text-snap-yellow" aria-hidden="true">check_circle</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-primary">Top 3 comparateur + Badge Prioritaire</span>
+          </li>
+          <li class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-body-lg text-snap-yellow" aria-hidden="true">check_circle</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-primary">Alertes SMS &amp; stats corridors</span>
+          </li>
+        </ul>
+      </article>
+
+      <!-- Free Tier Summary Card -->
+      <article class="rounded-xl bg-surface-container-lowest border border-outline-variant p-gutter-md flex items-center justify-between gap-gutter-sm">
+        <div>
+          <h2 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Gratuit (Free) · 0 MRU</h2>
+          <p data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface-variant">3 grilles max · 5 devis / mois · Standard</p>
+        </div>
+        <span class="shrink-0 rounded-full bg-surface-container text-on-surface-variant px-2.5 py-1 font-label text-label-sm">Actuel</span>
+      </article>
+
+      <!-- Regional Payment Methods -->
+      <section class="rounded-xl bg-surface-container-lowest border border-outline-variant p-gutter-md flex flex-col gap-gutter-md shadow-sm">
+        <h2 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Moyen de paiement local</h2>
+
+        <!-- Country Switcher -->
+        <div role="tablist" aria-label="Pays" class="grid grid-cols-2 rounded-full bg-surface-container-low border border-outline-variant p-1 gap-1">
+          <button type="button" role="tab" aria-selected="true" data-region="mr" class="m-region-tab rounded-full bg-primary text-on-primary py-1.5 font-label text-label-sm">
+            Mauritanie (MRU)
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-region="sn" class="m-region-tab rounded-full text-on-surface-variant py-1.5 font-label text-label-sm">
+            Sénégal &amp; UEMOA
+          </button>
+        </div>
+
+        <!-- Mauritania Methods -->
+        <div id="m-methods-mr" class="grid grid-cols-3 gap-2">
+          <button type="button" data-method="Bankily" class="m-pay-btn rounded-xl border-2 border-amazon-orange bg-secondary-container p-2.5 flex flex-col items-center gap-1.5 text-center">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-amazon-orange text-on-amazon-orange font-headline text-label-lg">B</span>
+            <span data-design-text-token="label-sm" class="font-headline text-label-sm text-on-surface">Bankily</span>
+          </button>
+          <button type="button" data-method="Masrvi" class="m-pay-btn rounded-xl border border-outline-variant bg-surface-container-low p-2.5 flex flex-col items-center gap-1.5 text-center">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-primary text-on-primary font-headline text-label-lg">M</span>
+            <span data-design-text-token="label-sm" class="font-headline text-label-sm text-on-surface">Masrvi</span>
+          </button>
+          <button type="button" data-method="Carte" class="m-pay-btn rounded-xl border border-outline-variant bg-surface-container-low p-2.5 flex flex-col items-center gap-1.5 text-center">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-primary-container text-primary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">credit_card</span>
+            </span>
+            <span data-design-text-token="label-sm" class="font-headline text-label-sm text-on-surface">Carte</span>
+          </button>
+        </div>
+
+        <!-- Senegal & Francophone Africa Methods -->
+        <div id="m-methods-sn" hidden class="grid grid-cols-3 gap-2">
+          <button type="button" data-method="Wave" class="m-pay-btn rounded-xl border-2 border-primary bg-primary-container p-2.5 flex flex-col items-center gap-1.5 text-center">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-primary text-snap-yellow font-headline text-label-lg">W</span>
+            <span data-design-text-token="label-sm" class="font-headline text-label-sm text-on-surface">Wave</span>
+          </button>
+          <button type="button" data-method="Orange Money" class="m-pay-btn rounded-xl border border-outline-variant bg-surface-container-low p-2.5 flex flex-col items-center gap-1.5 text-center">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-amazon-orange text-on-amazon-orange font-headline text-label-lg">OM</span>
+            <span data-design-text-token="label-sm" class="font-headline text-label-sm text-on-surface">Orange</span>
+          </button>
+          <button type="button" data-method="Carte" class="m-pay-btn rounded-xl border border-outline-variant bg-surface-container-low p-2.5 flex flex-col items-center gap-1.5 text-center">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-primary-container text-primary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">credit_card</span>
+            </span>
+            <span data-design-text-token="label-sm" class="font-headline text-label-sm text-on-surface">Carte</span>
+          </button>
+        </div>
+
+        <label class="flex flex-col gap-1">
+          <span id="m-input-label" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Numéro Bankily</span>
+          <input id="m-input" type="tel" value="+222 46 82 19 04" class="w-full rounded-md bg-surface-container-low border border-outline-variant px-3 py-2 font-mono text-body-md text-on-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+        </label>
+
+        <button type="button" class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-amazon-orange text-on-amazon-orange py-3 font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">verified_user</span>
+          <span id="m-cta-label" data-design-text-token="label-lg">Payer 142 800 MRU (Bankily)</span>
+        </button>
+      </section>
+    </main>
+
+    <!-- Mobile Floating Pill Bottom Nav -->
+    <nav aria-label="Menu mobile" class="fixed bottom-4 left-1/2 -translate-x-1/2 w-[calc(100%-32px)] max-w-sm rounded-full bg-primary text-on-primary px-gutter-lg py-2.5 shadow-lg flex items-center justify-between z-30">
+      <a href="#" class="flex flex-col items-center gap-0.5 text-primary-container">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Tableau</span>
+      </a>
+      <a href="#" class="flex flex-col items-center gap-0.5 text-primary-container">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">sell</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Tarifs</span>
+      </a>
+      <a href="#" class="flex flex-col items-center gap-0.5 text-primary-container">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">inbox</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Devis</span>
+      </a>
+      <a href="#" class="flex flex-col items-center gap-0.5 text-snap-yellow">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">workspace_premium</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Pro</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      var billing = 'annual';
+      var region = 'mr';
+      var method = 'Bankily';
+
+      var bTabs = document.querySelectorAll('.m-billing-tab');
+      var rTabs = document.querySelectorAll('.m-region-tab');
+      var mrBox = document.getElementById('m-methods-mr');
+      var snBox = document.getElementById('m-methods-sn');
+      var pMru = document.getElementById('m-price-mru');
+      var pFcfa = document.getElementById('m-price-fcfa');
+      var iLabel = document.getElementById('m-input-label');
+      var iEl = document.getElementById('m-input');
+      var cta = document.getElementById('m-cta-label');
+
+      function sync() {
+        pMru.textContent = billing === 'annual' ? '11 900 MRU' : '14 900 MRU';
+        pFcfa.textContent = billing === 'annual' ? '≈ 19 600 FCFA / mois' : '≈ 24 500 FCFA / mois';
+        var total = billing === 'annual'
+          ? (region === 'mr' ? '142 800 MRU' : '235 200 FCFA')
+          : (region === 'mr' ? '14 900 MRU' : '24 500 FCFA');
+        cta.textContent = 'Payer ' + total + ' (' + method + ')';
+        if (method === 'Carte') {
+          iLabel.textContent = 'Numéro de carte';
+          iEl.value = '4532 •••• •••• 8841';
+        } else {
+          iLabel.textContent = 'Numéro ' + method;
+          iEl.value = region === 'mr' ? '+222 46 82 19 04' : '+221 77 540 12 88';
+        }
+      }
+
+      bTabs.forEach(function (t) {
+        t.addEventListener('click', function () {
+          billing = t.getAttribute('data-billing');
+          bTabs.forEach(function (x) {
+            x.setAttribute('aria-selected', 'false');
+            x.classList.remove('bg-primary', 'text-on-primary');
+            x.classList.add('text-on-surface-variant');
+          });
+          t.setAttribute('aria-selected', 'true');
+          t.classList.add('bg-primary', 'text-on-primary');
+          t.classList.remove('text-on-surface-variant');
+          sync();
+        });
+      });
+
+      rTabs.forEach(function (t) {
+        t.addEventListener('click', function () {
+          region = t.getAttribute('data-region');
+          rTabs.forEach(function (x) {
+            x.setAttribute('aria-selected', 'false');
+            x.classList.remove('bg-primary', 'text-on-primary');
+            x.classList.add('text-on-surface-variant');
+          });
+          t.setAttribute('aria-selected', 'true');
+          t.classList.add('bg-primary', 'text-on-primary');
+          t.classList.remove('text-on-surface-variant');
+          mrBox.hidden = region !== 'mr';
+          snBox.hidden = region !== 'sn';
+          method = region === 'mr' ? 'Bankily' : 'Wave';
+          sync();
+        });
+      });
+
+      document.querySelectorAll('.m-pay-btn').forEach(function (b) {
+        b.addEventListener('click', function () {
+          method = b.getAttribute('data-method');
+          sync();
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

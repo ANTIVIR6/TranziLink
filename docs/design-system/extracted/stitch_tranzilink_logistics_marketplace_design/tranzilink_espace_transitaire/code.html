@@ -1,0 +1,233 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TranziLink — Espace Transitaire PME</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#16324A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E8F2FF',
+        'on-primary-container': '#16324A',
+        'secondary': '#B45000',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFEEE0',
+        'on-secondary-container': '#693C00',
+        'amazon-orange': '#FF9900',
+        'on-amazon-orange': '#16324A',
+        'snap-yellow': '#FFFC00',
+        'on-snap-yellow': '#16324A',
+        'snap-soft': '#FFF59D',
+        'on-snap-soft': '#16324A',
+        'surface': '#F6F8FA',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#EFF3F6',
+        'surface-container': '#E4EBF0',
+        'surface-container-high': '#D8E2EA',
+        'on-surface': '#16324A',
+        'on-surface-variant': '#47617B',
+        'outline': '#60748B',
+        'outline-variant': '#D0DCE6',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '14px',
+        'lg': '18px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Shared Pill Header (Transitaire Mode) -->
+    <header class="w-full max-w-7xl mx-auto px-gutter-lg pt-gutter-lg">
+      <nav aria-label="Navigation espace transitaire" class="rounded-full bg-primary text-on-primary px-gutter-lg py-3 flex items-center justify-between gap-gutter-md shadow-md">
+        <a href="#" class="flex items-center gap-gutter-sm">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-snap-yellow text-on-snap-yellow">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">directions_boat</span>
+          </span>
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-primary tracking-tight">TranziLink Pro</span>
+        </a>
+
+        <div class="hidden md:flex items-center gap-gutter-xl">
+          <a href="#" data-design-text-token="label-lg" class="font-label text-label-lg text-snap-yellow">Tableau de bord</a>
+          <a href="#" data-design-text-token="label-lg" class="font-label text-label-lg text-on-primary hover:text-snap-yellow">Mes tarifs</a>
+          <a href="#" data-design-text-token="label-lg" class="font-label text-label-lg text-on-primary hover:text-snap-yellow">Demandes reçues</a>
+          <a href="#" data-design-text-token="label-lg" class="font-label text-label-lg text-on-primary hover:text-snap-yellow">Expéditions</a>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <img src="images/image_1.png" alt="Atlantique Transit" class="w-9 h-9 rounded-full object-cover border border-snap-yellow">
+          <button type="button" class="inline-flex items-center justify-center rounded-full bg-snap-yellow text-on-snap-yellow px-gutter-lg py-2 font-label text-label-lg hover:bg-snap-soft">
+            <span data-design-text-token="label-lg">+ Publier un tarif</span>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <main class="flex-1 w-full max-w-7xl mx-auto px-gutter-lg py-gutter-xl flex flex-col gap-gutter-xl">
+      <!-- Greeting & Status -->
+      <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+        <div>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Atlantique Transit Mauritanie</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Profil vérifié · Port de l&#39;Amitié, Nouakchott</p>
+        </div>
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-success-container text-on-success-container px-gutter-md py-1.5 font-label text-label-sm">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">check_circle</span>
+          <span data-design-text-token="label-sm">Tarifs visibles sur la marketplace</span>
+        </span>
+      </div>
+
+      <!-- KPI Row -->
+      <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+        <article class="rounded-xl bg-surface-container-lowest border border-outline-variant p-gutter-lg flex flex-col gap-gutter-xs h-full">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Demandes cette semaine</span>
+          <p data-design-text-token="headline-lg" class="font-mono text-headline-lg text-primary tabular-nums">18</p>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-success">+4 vs semaine passée</span>
+        </article>
+        <article class="rounded-xl bg-surface-container-lowest border border-outline-variant p-gutter-lg flex flex-col gap-gutter-xs h-full">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Conteneurs en cours</span>
+          <p data-design-text-token="headline-lg" class="font-mono text-headline-lg text-primary tabular-nums">7</p>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">4 maritimes · 3 routiers</span>
+        </article>
+        <article class="rounded-xl bg-surface-container-lowest border border-outline-variant p-gutter-lg flex flex-col gap-gutter-xs h-full">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Temps de réponse moyen</span>
+          <p data-design-text-token="headline-lg" class="font-mono text-headline-lg text-primary tabular-nums">12 min</p>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-secondary-container">Badge Réactif actif</span>
+        </article>
+        <article class="rounded-xl bg-surface-container-lowest border border-outline-variant p-gutter-lg flex flex-col gap-gutter-xs h-full">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Note e-commerçants</span>
+          <p data-design-text-token="headline-lg" class="font-mono text-headline-lg text-primary tabular-nums">4.9 ★</p>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">112 avis vérifiés</span>
+        </article>
+      </section>
+
+      <!-- Published Tariffs Table -->
+      <section class="rounded-xl bg-surface-container-lowest border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-md">
+          <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Mes tarifs affichés publiquement</h2>
+          <button type="button" class="rounded-full bg-surface-container-low text-primary px-gutter-md py-1.5 font-label text-label-sm hover:bg-surface-container">
+            <span data-design-text-token="label-sm">Modifier les grilles</span>
+          </button>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-outline-variant text-on-surface-variant">
+                <th class="py-3 pr-4 font-label text-label-sm">Corridor</th>
+                <th class="py-3 px-4 font-label text-label-sm">Mode</th>
+                <th class="py-3 px-4 font-label text-label-sm">Tarif public</th>
+                <th class="py-3 px-4 font-label text-label-sm">Délai</th>
+                <th class="py-3 pl-4 font-label text-label-sm text-right">Statut</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant">
+              <tr>
+                <td class="py-3.5 pr-4 font-title text-title-md text-on-surface">Dakar → Nouakchott</td>
+                <td class="py-3.5 px-4 font-body text-body-md text-on-surface-variant">Maritime LCL</td>
+                <td class="py-3.5 px-4 font-mono text-mono-md text-primary tabular-nums">19 200 MRU / m³</td>
+                <td class="py-3.5 px-4 font-body text-body-md text-on-surface-variant">4–5 jours</td>
+                <td class="py-3.5 pl-4 text-right">
+                  <span class="rounded-full bg-success-container text-on-success-container px-2.5 py-1 font-label text-label-sm">Actif</span>
+                </td>
+              </tr>
+              <tr>
+                <td class="py-3.5 pr-4 font-title text-title-md text-on-surface">Guangzhou → Nouakchott</td>
+                <td class="py-3.5 px-4 font-body text-body-md text-on-surface-variant">Conteneur 20&#39;</td>
+                <td class="py-3.5 px-4 font-mono text-mono-md text-primary tabular-nums">1 180 000 MRU</td>
+                <td class="py-3.5 px-4 font-body text-body-md text-on-surface-variant">32 jours</td>
+                <td class="py-3.5 pl-4 text-right">
+                  <span class="rounded-full bg-success-container text-on-success-container px-2.5 py-1 font-label text-label-sm">Actif</span>
+                </td>
+              </tr>
+              <tr>
+                <td class="py-3.5 pr-4 font-title text-title-md text-on-surface">Casablanca → Nouakchott</td>
+                <td class="py-3.5 px-4 font-body text-body-md text-on-surface-variant">Fret Aérien</td>
+                <td class="py-3.5 px-4 font-mono text-mono-md text-primary tabular-nums">320 MRU / kg</td>
+                <td class="py-3.5 px-4 font-body text-body-md text-on-surface-variant">48 heures</td>
+                <td class="py-3.5 pl-4 text-right">
+                  <span class="rounded-full bg-secondary-container text-on-secondary-container px-2.5 py-1 font-label text-label-sm">Places limitées</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+
+</body></html>

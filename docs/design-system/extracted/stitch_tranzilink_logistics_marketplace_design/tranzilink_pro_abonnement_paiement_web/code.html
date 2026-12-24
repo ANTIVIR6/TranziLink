@@ -1,0 +1,535 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TranziLink Pro — Abonnement &amp; Paiement Transitaire</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#16324A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E8F2FF',
+        'on-primary-container': '#16324A',
+        'secondary': '#B45000',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFEEE0',
+        'on-secondary-container': '#693C00',
+        'amazon-orange': '#FF9900',
+        'on-amazon-orange': '#16324A',
+        'snap-yellow': '#FFFC00',
+        'on-snap-yellow': '#16324A',
+        'snap-soft': '#FFF59D',
+        'on-snap-soft': '#16324A',
+        'surface': '#F6F8FA',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#EFF3F6',
+        'surface-container': '#E4EBF0',
+        'surface-container-high': '#D8E2EA',
+        'on-surface': '#16324A',
+        'on-surface-variant': '#47617B',
+        'outline': '#60748B',
+        'outline-variant': '#D0DCE6',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '14px',
+        'lg': '18px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Shared Pill Header (Transitaire Mode) -->
+    <header class="w-full max-w-7xl mx-auto px-gutter-lg pt-gutter-lg">
+      <nav aria-label="Navigation espace transitaire" class="rounded-full bg-primary text-on-primary px-gutter-lg py-3 flex items-center justify-between gap-gutter-md shadow-md">
+        <a href="#" class="flex items-center gap-gutter-sm">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-snap-yellow text-on-snap-yellow">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">directions_boat</span>
+          </span>
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-primary tracking-tight">TranziLink Pro</span>
+        </a>
+
+        <div class="hidden md:flex items-center gap-gutter-xl">
+          <a href="#" data-design-text-token="label-lg" class="font-label text-label-lg text-on-primary hover:text-snap-yellow transition-colors duration-state-change">Tableau de bord</a>
+          <a href="#" data-design-text-token="label-lg" class="font-label text-label-lg text-on-primary hover:text-snap-yellow transition-colors duration-state-change">Mes tarifs</a>
+          <a href="#" data-design-text-token="label-lg" class="font-label text-label-lg text-on-primary hover:text-snap-yellow transition-colors duration-state-change">Demandes reçues</a>
+          <a href="#" data-design-text-token="label-lg" class="font-label text-label-lg text-snap-yellow">Abonnement</a>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <img src="images/image_1.png" alt="Atlantique Transit" class="w-9 h-9 rounded-full object-cover border border-snap-yellow">
+          <button type="button" class="inline-flex items-center justify-center rounded-full bg-snap-yellow text-on-snap-yellow px-gutter-lg py-2 font-label text-label-lg hover:bg-snap-soft transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">+ Publier un tarif</span>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <main class="flex-1 w-full max-w-7xl mx-auto px-gutter-lg py-gutter-xl flex flex-col gap-gutter-xl">
+      <!-- Page Header & Monthly/Annual Toggle -->
+      <section class="flex flex-col items-center text-center gap-gutter-md">
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-secondary-container text-on-secondary-container px-gutter-md py-1 font-label text-label-sm">
+          <span class="material-symbols-outlined text-label-lg text-secondary" aria-hidden="true">workspace_premium</span>
+          <span data-design-text-token="label-sm">Offres Transitaires PME · Nouakchott &amp; Dakar</span>
+        </span>
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface text-balance max-w-2xl">
+          Passez à TranziLink Pro et captez plus de cargaisons
+        </h1>
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+          Débloquez les demandes illimitées et placez vos tarifs en tête du comparateur, avec paiement local instantané.
+        </p>
+
+        <!-- Monthly / Annual Billing Toggle -->
+        <div role="tablist" aria-label="Période de facturation" class="inline-flex items-center rounded-full bg-surface-container-low border border-outline-variant p-1 gap-1 mt-1">
+          <button type="button" role="tab" aria-selected="false" data-billing="monthly" class="billing-tab rounded-full px-gutter-lg py-2 font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change">
+            Mensuel
+          </button>
+          <button type="button" role="tab" aria-selected="true" data-billing="annual" class="billing-tab rounded-full bg-primary text-on-primary px-gutter-lg py-2 font-label text-label-lg inline-flex items-center gap-2 transition-colors duration-state-change">
+            <span>Annuel</span>
+            <span class="rounded-full bg-snap-yellow text-on-snap-yellow px-2 py-0.5 font-label text-label-sm">-20 %</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Free vs Premium Pricing Cards -->
+      <section class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg items-stretch max-w-5xl mx-auto w-full">
+        <!-- Free Tier -->
+        <article class="rounded-xl bg-surface-container-lowest border border-outline-variant p-gutter-xl flex flex-col justify-between gap-gutter-lg h-full shadow-sm">
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-2">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Gratuit (Free)</h2>
+              <span class="rounded-full bg-surface-container text-on-surface-variant px-3 py-1 font-label text-label-sm">Actuel</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Pour référencer votre agence et tester la demande sur un corridor.</p>
+
+            <div class="flex items-baseline gap-2 pt-gutter-xs">
+              <span data-design-text-token="display-lg" class="font-mono text-headline-lg text-primary tabular-nums">0 MRU</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">/ mois · 0 FCFA</span>
+            </div>
+
+            <ul class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+              <li class="flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-title-md text-success" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Profil transitaire vérifié (Nouakchott / Dakar)</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-title-md text-success" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Jusqu&#39;à 3 grilles tarifaires publiées</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-title-md text-success" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">5 demandes de devis par mois</span>
+              </li>
+              <li class="flex items-center gap-2.5 text-on-surface-variant">
+                <span class="material-symbols-outlined text-title-md text-outline" aria-hidden="true">remove_circle_outline</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md">Badge Prioritaire en tête du comparateur</span>
+              </li>
+              <li class="flex items-center gap-2.5 text-on-surface-variant">
+                <span class="material-symbols-outlined text-title-md text-outline" aria-hidden="true">remove_circle_outline</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md">Statistiques de demande par corridor</span>
+              </li>
+            </ul>
+          </div>
+
+          <button type="button" class="w-full rounded-full bg-surface-container-low text-primary border border-outline-variant py-3 font-label text-label-lg hover:bg-surface-container transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Rester sur Gratuit</span>
+          </button>
+        </article>
+
+        <!-- Premium Tier -->
+        <article class="rounded-xl bg-primary text-on-primary border-2 border-amazon-orange p-gutter-xl flex flex-col justify-between gap-gutter-lg h-full shadow-lg">
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-2">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-primary">Premium Pro</h2>
+              <span class="rounded-full bg-snap-yellow text-on-snap-yellow px-3 py-1 font-label text-label-sm">Recommandé</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-primary-container">Visibilité maximale et devis illimités pour les transitaires actifs.</p>
+
+            <div class="flex flex-col gap-1 pt-gutter-xs">
+              <div class="flex items-baseline gap-2">
+                <span id="premium-price-mru" data-design-text-token="headline-lg" class="font-mono text-headline-lg text-snap-yellow tabular-nums">11 900 MRU</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-primary-container">/ mois</span>
+              </div>
+              <span id="premium-price-fcfa" data-design-text-token="label-sm" class="font-mono text-label-sm text-primary-container tabular-nums">Soit 19 600 FCFA / mois · Facturation annuelle</span>
+            </div>
+
+            <ul class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-outline">
+              <li class="flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-title-md text-snap-yellow" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-primary">Tarifs illimités sur tous les corridors</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-title-md text-snap-yellow" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-primary">Demandes de devis illimitées &amp; alertes SMS</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-title-md text-snap-yellow" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-primary">Badge Prioritaire en tête du comparateur</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-title-md text-snap-yellow" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-primary">Analytics e-commerce (Alibaba, Shein, Temu)</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-title-md text-snap-yellow" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-primary">Support dédié douane &amp; facturation multi-devises</span>
+              </li>
+            </ul>
+          </div>
+
+          <a href="#paiement-section" class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-snap-yellow text-on-snap-yellow py-3 font-label text-label-lg hover:bg-snap-soft transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Choisir Premium Pro</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_downward</span>
+          </a>
+        </article>
+      </section>
+
+      <!-- Clear Pricing & Feature Comparison Table -->
+      <section class="max-w-5xl mx-auto w-full rounded-xl bg-surface-container-lowest border border-outline-variant p-gutter-xl shadow-sm flex flex-col gap-gutter-md">
+        <div>
+          <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Comparatif détaillé Gratuit vs Premium</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Toutes les fonctionnalités incluses selon votre formule</p>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-outline-variant text-on-surface-variant font-label text-label-sm">
+                <th class="py-3 pr-4">Fonctionnalité</th>
+                <th class="py-3 px-4">Gratuit</th>
+                <th class="py-3 pl-4 text-primary">Premium Pro</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant font-body text-body-md">
+              <tr>
+                <td class="py-3.5 pr-4 text-on-surface">Grilles tarifaires publiées</td>
+                <td class="py-3.5 px-4 text-on-surface-variant tabular-nums">3 max</td>
+                <td class="py-3.5 pl-4 font-title text-primary">Illimitées</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 pr-4 text-on-surface">Demandes de devis mensuelles</td>
+                <td class="py-3.5 px-4 text-on-surface-variant tabular-nums">5 / mois</td>
+                <td class="py-3.5 pl-4 font-title text-primary">Illimitées</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 pr-4 text-on-surface">Position dans le comparateur</td>
+                <td class="py-3.5 px-4 text-on-surface-variant">Standard</td>
+                <td class="py-3.5 pl-4 font-title text-on-success-container">Top 3 + Badge Vérifié</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 pr-4 text-on-surface">Alertes SMS &amp; WhatsApp Pro</td>
+                <td class="py-3.5 px-4 text-on-surface-variant">Non inclus</td>
+                <td class="py-3.5 pl-4 font-title text-primary">Inclus en temps réel</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 pr-4 text-on-surface">Rapports corridors &amp; marges</td>
+                <td class="py-3.5 px-4 text-on-surface-variant">Non inclus</td>
+                <td class="py-3.5 pl-4 font-title text-primary">Export mensuel</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Regional Payment Methods & Checkout -->
+      <section id="paiement-section" class="max-w-5xl mx-auto w-full rounded-xl bg-surface-container-lowest border border-outline-variant p-gutter-xl shadow-md flex flex-col gap-gutter-lg">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Régler votre abonnement Premium Pro</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Sélectionnez votre pays pour afficher les moyens de paiement locaux</p>
+          </div>
+
+          <!-- Country / Zone Switcher -->
+          <div role="tablist" aria-label="Pays de paiement" class="inline-flex rounded-full bg-surface-container-low border border-outline-variant p-1 gap-1">
+            <button type="button" role="tab" aria-selected="true" data-region="mr" class="region-tab rounded-full bg-primary text-on-primary px-gutter-md py-2 font-label text-label-sm transition-colors duration-state-change">
+              Mauritanie (MRU)
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-region="sn" class="region-tab rounded-full text-on-surface-variant px-gutter-md py-2 font-label text-label-sm hover:text-primary transition-colors duration-state-change">
+              Sénégal &amp; Afrique Francophone (FCFA)
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-start">
+          <!-- Payment Methods Column (2 cols) -->
+          <div class="lg:col-span-2 flex flex-col gap-gutter-md">
+            <!-- Mauritania Methods -->
+            <div id="methods-mr" class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
+              <button type="button" data-method="Bankily" class="pay-method-btn rounded-xl border-2 border-amazon-orange bg-secondary-container p-gutter-md flex flex-col items-start gap-2 text-left">
+                <span class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-amazon-orange text-on-amazon-orange font-headline text-title-md">B</span>
+                <div>
+                  <span data-design-text-token="title-md" class="block font-headline text-title-md text-on-surface">Bankily</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-secondary-container">Paiement mobile MRU</span>
+                </div>
+              </button>
+
+              <button type="button" data-method="Masrvi" class="pay-method-btn rounded-xl border border-outline-variant bg-surface-container-low p-gutter-md flex flex-col items-start gap-2 text-left hover:border-primary">
+                <span class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-primary text-on-primary font-headline text-title-md">M</span>
+                <div>
+                  <span data-design-text-token="title-md" class="block font-headline text-title-md text-on-surface">Masrvi</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Portefeuille BMCI</span>
+                </div>
+              </button>
+
+              <button type="button" data-method="Cartes Bancaires" class="pay-method-btn rounded-xl border border-outline-variant bg-surface-container-low p-gutter-md flex flex-col items-start gap-2 text-left hover:border-primary">
+                <span class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-primary-container text-primary">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">credit_card</span>
+                </span>
+                <div>
+                  <span data-design-text-token="title-md" class="block font-headline text-title-md text-on-surface">Cartes Bancaires</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Visa · Mastercard · GIMTEL</span>
+                </div>
+              </button>
+            </div>
+
+            <!-- Senegal & Francophone Africa Methods (Hidden initially) -->
+            <div id="methods-sn" hidden class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
+              <button type="button" data-method="Wave" class="pay-method-btn rounded-xl border-2 border-primary bg-primary-container p-gutter-md flex flex-col items-start gap-2 text-left">
+                <span class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-primary text-snap-yellow font-headline text-title-md">W</span>
+                <div>
+                  <span data-design-text-token="title-md" class="block font-headline text-title-md text-on-surface">Wave</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Zéro frais · Instantané</span>
+                </div>
+              </button>
+
+              <button type="button" data-method="Orange Money" class="pay-method-btn rounded-xl border border-outline-variant bg-surface-container-low p-gutter-md flex flex-col items-start gap-2 text-left hover:border-primary">
+                <span class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-amazon-orange text-on-amazon-orange font-headline text-title-md">OM</span>
+                <div>
+                  <span data-design-text-token="title-md" class="block font-headline text-title-md text-on-surface">Orange Money</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Sénégal · Mali · Côte d&#39;Ivoire</span>
+                </div>
+              </button>
+
+              <button type="button" data-method="Cartes Bancaires" class="pay-method-btn rounded-xl border border-outline-variant bg-surface-container-low p-gutter-md flex flex-col items-start gap-2 text-left hover:border-primary">
+                <span class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-primary-container text-primary">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">credit_card</span>
+                </span>
+                <div>
+                  <span data-design-text-token="title-md" class="block font-headline text-title-md text-on-surface">Cartes Bancaires</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Visa · Mastercard · GIM-UEMOA</span>
+                </div>
+              </button>
+            </div>
+
+            <!-- Phone / Card Input -->
+            <div class="rounded-xl bg-surface-container-low border border-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+              <label class="flex flex-col gap-1.5">
+                <span id="payment-input-label" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Numéro Bankily (Mauritanie)</span>
+                <input id="payment-input" type="tel" value="+222 46 82 19 04" class="w-full rounded-md bg-surface-container-lowest border border-outline-variant px-3.5 py-2.5 font-mono text-body-md text-on-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+              </label>
+              <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface-variant flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-body-md text-success" aria-hidden="true">lock</span>
+                <span>Validation sécurisée par code OTP et reçu fiscal instantané.</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Order Summary Card -->
+          <aside class="rounded-xl bg-surface-container-low border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <h3 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Récapitulatif</h3>
+            <div class="flex flex-col gap-2 text-body-md font-body border-b border-outline-variant pb-gutter-md">
+              <div class="flex justify-between">
+                <span class="text-on-surface-variant">Formule</span>
+                <span class="font-title text-on-surface">Premium Pro</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-on-surface-variant">Facturation</span>
+                <span id="summary-billing" class="font-title text-on-surface">Annuelle (-20 %)</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-on-surface-variant">Moyen choisi</span>
+                <span id="summary-method" class="font-title text-primary">Bankily</span>
+              </div>
+            </div>
+
+            <div class="flex items-baseline justify-between">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Total TTC</span>
+              <span id="summary-total" data-design-text-token="headline-md" class="font-mono text-headline-md text-primary tabular-nums">142 800 MRU</span>
+            </div>
+
+            <button type="button" class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-amazon-orange text-on-amazon-orange py-3 font-label text-label-lg hover:bg-secondary-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">verified_user</span>
+              <span id="pay-cta-label" data-design-text-token="label-lg">Payer via Bankily</span>
+            </button>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-auto bg-primary text-on-primary py-gutter-lg px-gutter-lg">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-gutter-md">
+        <span data-design-text-token="body-md" class="font-body text-body-md text-primary-container">TranziLink Pro · Facturation Mauritanie &amp; UEMOA</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary-container">Bankily · Masrvi · Wave · Orange Money · Visa</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var billing = 'annual';
+      var region = 'mr';
+      var method = 'Bankily';
+
+      var billingTabs = document.querySelectorAll('.billing-tab');
+      var regionTabs = document.querySelectorAll('.region-tab');
+      var methodsMr = document.getElementById('methods-mr');
+      var methodsSn = document.getElementById('methods-sn');
+      var priceMru = document.getElementById('premium-price-mru');
+      var priceFcfa = document.getElementById('premium-price-fcfa');
+      var summaryBilling = document.getElementById('summary-billing');
+      var summaryMethod = document.getElementById('summary-method');
+      var summaryTotal = document.getElementById('summary-total');
+      var payCtaLabel = document.getElementById('pay-cta-label');
+      var inputLabel = document.getElementById('payment-input-label');
+      var payInput = document.getElementById('payment-input');
+
+      function updateSummary() {
+        if (billing === 'annual') {
+          priceMru.textContent = '11 900 MRU';
+          priceFcfa.textContent = 'Soit 19 600 FCFA / mois · Facturation annuelle';
+          summaryBilling.textContent = 'Annuelle (-20 %)';
+          summaryTotal.textContent = region === 'mr' ? '142 800 MRU' : '235 200 FCFA';
+        } else {
+          priceMru.textContent = '14 900 MRU';
+          priceFcfa.textContent = 'Soit 24 500 FCFA / mois · Sans engagement';
+          summaryBilling.textContent = 'Mensuelle';
+          summaryTotal.textContent = region === 'mr' ? '14 900 MRU' : '24 500 FCFA';
+        }
+        summaryMethod.textContent = method;
+        payCtaLabel.textContent = 'Payer via ' + method;
+        if (method === 'Cartes Bancaires') {
+          inputLabel.textContent = 'Numéro de carte bancaire';
+          payInput.value = '4532 •••• •••• 8841';
+        } else if (region === 'mr') {
+          inputLabel.textContent = 'Numéro ' + method + ' (Mauritanie)';
+          payInput.value = '+222 46 82 19 04';
+        } else {
+          inputLabel.textContent = 'Numéro ' + method + ' (Sénégal / UEMOA)';
+          payInput.value = '+221 77 540 12 88';
+        }
+      }
+
+      billingTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          billing = tab.getAttribute('data-billing');
+          billingTabs.forEach(function (t) {
+            t.setAttribute('aria-selected', 'false');
+            t.classList.remove('bg-primary', 'text-on-primary');
+            t.classList.add('text-on-surface-variant');
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.classList.add('bg-primary', 'text-on-primary');
+          tab.classList.remove('text-on-surface-variant');
+          updateSummary();
+        });
+      });
+
+      regionTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          region = tab.getAttribute('data-region');
+          regionTabs.forEach(function (t) {
+            t.setAttribute('aria-selected', 'false');
+            t.classList.remove('bg-primary', 'text-on-primary');
+            t.classList.add('text-on-surface-variant');
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.classList.add('bg-primary', 'text-on-primary');
+          tab.classList.remove('text-on-surface-variant');
+
+          if (region === 'mr') {
+            methodsMr.hidden = false;
+            methodsSn.hidden = true;
+            method = 'Bankily';
+          } else {
+            methodsMr.hidden = true;
+            methodsSn.hidden = false;
+            method = 'Wave';
+          }
+          updateSummary();
+        });
+      });
+
+      document.querySelectorAll('.pay-method-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          method = btn.getAttribute('data-method');
+          updateSummary();
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

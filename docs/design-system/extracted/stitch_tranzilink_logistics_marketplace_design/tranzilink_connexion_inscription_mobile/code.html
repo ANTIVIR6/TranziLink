@@ -1,0 +1,180 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TranziLink Mobile — Connexion &amp; Inscription</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#16324A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E8F2FF',
+        'on-primary-container': '#16324A',
+        'secondary': '#B45000',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFEEE0',
+        'on-secondary-container': '#693C00',
+        'amazon-orange': '#FF9900',
+        'on-amazon-orange': '#16324A',
+        'snap-yellow': '#FFFC00',
+        'on-snap-yellow': '#16324A',
+        'snap-soft': '#FFF59D',
+        'on-snap-soft': '#16324A',
+        'surface': '#F6F8FA',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#EFF3F6',
+        'surface-container': '#E4EBF0',
+        'surface-container-high': '#D8E2EA',
+        'on-surface': '#16324A',
+        'on-surface-variant': '#47617B',
+        'outline': '#60748B',
+        'outline-variant': '#D0DCE6',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '14px',
+        'lg': '18px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[884px]" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <div class="min-h-[884px] flex flex-col justify-center max-w-md mx-auto bg-surface px-gutter-md py-gutter-xl gap-gutter-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Brand Mark -->
+    <div class="flex flex-col items-center text-center gap-gutter-sm">
+      <span class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-primary text-snap-yellow shadow-md">
+        <span class="material-symbols-outlined text-headline-lg-mobile" aria-hidden="true">directions_boat</span>
+      </span>
+      <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-on-surface">Bienvenue sur TranziLink</h1>
+      <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Connectez-vous pour comparer ou gérer vos tarifs.</p>
+    </div>
+
+    <!-- Auth Card -->
+    <section class="rounded-xl bg-surface-container-lowest border border-outline-variant p-gutter-lg shadow-md flex flex-col gap-gutter-md">
+      <!-- Role Switcher -->
+      <div role="tablist" aria-label="Type de compte" class="grid grid-cols-2 rounded-full bg-surface-container-low border border-outline-variant p-1 gap-1">
+        <button type="button" role="tab" aria-selected="true" class="auth-role-tab rounded-full bg-primary text-on-primary py-2 font-label text-label-sm">
+          E-commerçant
+        </button>
+        <button type="button" role="tab" aria-selected="false" class="auth-role-tab rounded-full text-on-surface-variant py-2 font-label text-label-sm">
+          Transitaire PME
+        </button>
+      </div>
+
+      <form class="flex flex-col gap-gutter-md">
+        <label class="flex flex-col gap-1">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Téléphone (Mauritanie / Sénégal)</span>
+          <input type="tel" value="+222 36 14 70 22" class="w-full rounded-md bg-surface-container-low border border-outline-variant px-3.5 py-2.5 font-mono text-body-md text-on-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+        </label>
+
+        <label class="flex flex-col gap-1">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Mot de passe</span>
+          <input type="password" value="••••••••••" class="w-full rounded-md bg-surface-container-low border border-outline-variant px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+        </label>
+
+        <button type="button" class="w-full rounded-full bg-snap-yellow text-on-snap-yellow py-3 font-label text-label-lg shadow-sm hover:bg-snap-soft">
+          Se connecter
+        </button>
+
+        <button type="button" class="w-full rounded-full bg-surface-container-low text-primary border border-outline-variant py-3 font-label text-label-lg">
+          Créer un compte gratuit
+        </button>
+      </form>
+    </section>
+
+    <p data-design-text-token="label-sm" class="text-center font-body text-label-sm text-on-surface-variant">
+      Nouakchott · Dakar · Zéro frais cachés
+    </p>
+  </div>
+
+  <script>
+    (function () {
+      var tabs = document.querySelectorAll('.auth-role-tab');
+      tabs.forEach(function (t) {
+        t.addEventListener('click', function () {
+          tabs.forEach(function (x) {
+            x.setAttribute('aria-selected', 'false');
+            x.classList.remove('bg-primary', 'text-on-primary');
+            x.classList.add('text-on-surface-variant');
+          });
+          t.setAttribute('aria-selected', 'true');
+          t.classList.add('bg-primary', 'text-on-primary');
+          t.classList.remove('text-on-surface-variant');
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

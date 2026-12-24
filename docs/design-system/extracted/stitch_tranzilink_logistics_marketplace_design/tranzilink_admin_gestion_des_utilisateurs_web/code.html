@@ -1,0 +1,399 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TranziLink Admin — Gestion des Utilisateurs</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#16324A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E8F2FF',
+        'on-primary-container': '#16324A',
+        'secondary': '#B45000',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFEEE0',
+        'on-secondary-container': '#693C00',
+        'amazon-orange': '#FF9900',
+        'on-amazon-orange': '#16324A',
+        'snap-yellow': '#FFFC00',
+        'on-snap-yellow': '#16324A',
+        'snap-soft': '#FFF59D',
+        'on-snap-soft': '#16324A',
+        'surface': '#F6F8FA',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#EFF3F6',
+        'surface-container': '#E4EBF0',
+        'surface-container-high': '#D8E2EA',
+        'on-surface': '#16324A',
+        'on-surface-variant': '#47617B',
+        'outline': '#60748B',
+        'outline-variant': '#D0DCE6',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '14px',
+        'lg': '18px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Admin Pill Header -->
+    <header class="w-full max-w-7xl mx-auto px-gutter-lg pt-gutter-lg">
+      <nav aria-label="Navigation administration" class="rounded-full bg-primary text-on-primary px-gutter-lg py-3 flex items-center justify-between gap-gutter-md shadow-md">
+        <a href="#" class="flex items-center gap-gutter-sm">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-snap-yellow text-on-snap-yellow">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">admin_panel_settings</span>
+          </span>
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-primary tracking-tight">TranziLink Admin</span>
+        </a>
+
+        <div class="hidden md:flex items-center gap-gutter-xl">
+          <a href="#" data-design-text-token="label-lg" class="font-label text-label-lg text-snap-yellow">Utilisateurs</a>
+          <a href="#" data-design-text-token="label-lg" class="font-label text-label-lg text-on-primary hover:text-snap-yellow transition-colors duration-state-change">Vérifications KYC</a>
+          <a href="#" data-design-text-token="label-lg" class="font-label text-label-lg text-on-primary hover:text-snap-yellow transition-colors duration-state-change">Abonnements Pro</a>
+          <a href="#" data-design-text-token="label-lg" class="font-label text-label-lg text-on-primary hover:text-snap-yellow transition-colors duration-state-change">Litiges</a>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <span class="rounded-full bg-secondary-container text-on-secondary-container px-3 py-1 font-label text-label-sm">7 KYC en attente</span>
+          <button type="button" class="inline-flex items-center justify-center gap-1.5 rounded-full bg-snap-yellow text-on-snap-yellow px-gutter-lg py-2 font-label text-label-lg hover:bg-snap-soft transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">person_add</span>
+            <span data-design-text-token="label-lg">Inviter admin</span>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <main class="flex-1 w-full max-w-7xl mx-auto px-gutter-lg py-gutter-xl flex flex-col gap-gutter-xl">
+      <!-- Page Title & Search -->
+      <section class="flex flex-wrap items-end justify-between gap-gutter-md">
+        <div>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Gestion des utilisateurs</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Supervisez les e-commerçants, validez les agréments transitaires et gérez les comptes Pro.</p>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm w-full sm:w-auto">
+          <label class="relative flex-1 sm:w-72">
+            <span class="material-symbols-outlined text-title-md text-outline absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+            <input id="admin-search" type="search" placeholder="Nom, agence, ville..." class="w-full rounded-full bg-surface-container-lowest border border-outline-variant pl-10 pr-4 py-2 font-body text-body-md text-on-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+          </label>
+        </div>
+      </section>
+
+      <!-- Admin KPIs -->
+      <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+        <article class="rounded-xl bg-surface-container-lowest border border-outline-variant p-gutter-lg flex flex-col gap-1 h-full">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Total utilisateurs</span>
+          <p data-design-text-token="headline-lg" class="font-mono text-headline-lg text-primary tabular-nums">1 284</p>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-success-container">+48 cette semaine</span>
+        </article>
+        <article class="rounded-xl bg-surface-container-lowest border border-outline-variant p-gutter-lg flex flex-col gap-1 h-full">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Transitaires vérifiés</span>
+          <p data-design-text-token="headline-lg" class="font-mono text-headline-lg text-primary tabular-nums">42</p>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Nouakchott · Dakar · Rosso</span>
+        </article>
+        <article class="rounded-xl bg-surface-container-lowest border border-outline-variant p-gutter-lg flex flex-col gap-1 h-full">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Dossiers KYC en attente</span>
+          <p id="kpi-kyc" data-design-text-token="headline-lg" class="font-mono text-headline-lg text-secondary tabular-nums">7</p>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-warning-container">Agrément douane à valider</span>
+        </article>
+        <article class="rounded-xl bg-surface-container-lowest border border-outline-variant p-gutter-lg flex flex-col gap-1 h-full">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Abonnements Premium Pro</span>
+          <p data-design-text-token="headline-lg" class="font-mono text-headline-lg text-primary tabular-nums">18</p>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-success-container">Bankily · Wave · Orange Money</span>
+        </article>
+      </section>
+
+      <!-- Main Grid: Users Table (2 cols) + KYC Review Panel (1 col) -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-start">
+        <!-- Users Directory Table -->
+        <section class="lg:col-span-2 rounded-xl bg-surface-container-lowest border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md shadow-sm">
+          <!-- Filter Tabs -->
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div role="tablist" aria-label="Filtrer les utilisateurs" class="inline-flex flex-wrap rounded-full bg-surface-container-low p-1 gap-1">
+              <button type="button" role="tab" aria-selected="true" data-filter="all" class="user-filter-tab rounded-full bg-primary text-on-primary px-gutter-md py-1.5 font-label text-label-sm">Tous (5)</button>
+              <button type="button" role="tab" aria-selected="false" data-filter="merchant" class="user-filter-tab rounded-full text-on-surface-variant px-gutter-md py-1.5 font-label text-label-sm hover:text-primary">E-commerçants</button>
+              <button type="button" role="tab" aria-selected="false" data-filter="forwarder" class="user-filter-tab rounded-full text-on-surface-variant px-gutter-md py-1.5 font-label text-label-sm hover:text-primary">Transitaires</button>
+              <button type="button" role="tab" aria-selected="false" data-filter="pending" class="user-filter-tab rounded-full text-on-surface-variant px-gutter-md py-1.5 font-label text-label-sm hover:text-primary">À vérifier KYC</button>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-outline-variant text-on-surface-variant font-label text-label-sm">
+                  <th class="py-3 pr-3">Utilisateur / Agence</th>
+                  <th class="py-3 px-3">Rôle</th>
+                  <th class="py-3 px-3">Ville</th>
+                  <th class="py-3 px-3">Statut</th>
+                  <th class="py-3 pl-3 text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody id="users-tbody" class="divide-y divide-outline-variant font-body text-body-md">
+                <tr data-role="forwarder" data-status="verified">
+                  <td class="py-3.5 pr-3">
+                    <div class="flex items-center gap-2.5">
+                      <img src="images/image_1.png" alt="Atlantique Transit" class="w-9 h-9 rounded-full object-cover">
+                      <div>
+                        <span class="block font-title text-on-surface">Atlantique Transit</span>
+                        <span class="block font-label text-label-sm text-on-surface-variant">Premium Pro · +222 46 82 19 04</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="py-3.5 px-3"><span class="rounded-full bg-primary-container text-on-primary-container px-2.5 py-0.5 font-label text-label-sm">Transitaire</span></td>
+                  <td class="py-3.5 px-3 text-on-surface-variant">Nouakchott</td>
+                  <td class="py-3.5 px-3"><span class="rounded-full bg-success-container text-on-success-container px-2.5 py-0.5 font-label text-label-sm">Vérifié</span></td>
+                  <td class="py-3.5 pl-3 text-right">
+                    <button type="button" class="rounded-full bg-surface-container-low text-primary px-3 py-1 font-label text-label-sm hover:bg-surface-container">Gérer</button>
+                  </td>
+                </tr>
+
+                <tr data-role="merchant" data-status="verified">
+                  <td class="py-3.5 pr-3">
+                    <div class="flex items-center gap-2.5">
+                      <img src="images/image_2.png" alt="Aïcha Mint Cheikh" class="w-9 h-9 rounded-full object-cover">
+                      <div>
+                        <span class="block font-title text-on-surface">Aïcha Mint Cheikh</span>
+                        <span class="block font-label text-label-sm text-on-surface-variant">Boutique Shein/Alibaba · +222 36 14 70 22</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="py-3.5 px-3"><span class="rounded-full bg-secondary-container text-on-secondary-container px-2.5 py-0.5 font-label text-label-sm">E-commerçant</span></td>
+                  <td class="py-3.5 px-3 text-on-surface-variant">Nouakchott</td>
+                  <td class="py-3.5 px-3"><span class="rounded-full bg-success-container text-on-success-container px-2.5 py-0.5 font-label text-label-sm">Actif</span></td>
+                  <td class="py-3.5 pl-3 text-right">
+                    <button type="button" class="rounded-full bg-surface-container-low text-primary px-3 py-1 font-label text-label-sm hover:bg-surface-container">Gérer</button>
+                  </td>
+                </tr>
+
+                <tr data-role="forwarder" data-status="pending">
+                  <td class="py-3.5 pr-3">
+                    <div class="flex items-center gap-2.5">
+                      <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-amazon-orange text-on-amazon-orange font-headline text-label-lg">TR</span>
+                      <div>
+                        <span class="block font-title text-on-surface">Teranga Fret Dakar</span>
+                        <span class="block font-label text-label-sm text-on-surface-variant">Gratuit · +221 77 540 12 88</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="py-3.5 px-3"><span class="rounded-full bg-primary-container text-on-primary-container px-2.5 py-0.5 font-label text-label-sm">Transitaire</span></td>
+                  <td class="py-3.5 px-3 text-on-surface-variant">Dakar</td>
+                  <td class="py-3.5 px-3"><span class="rounded-full bg-warning-container text-on-warning-container px-2.5 py-0.5 font-label text-label-sm">KYC attente</span></td>
+                  <td class="py-3.5 pl-3 text-right">
+                    <button type="button" class="rounded-full bg-snap-yellow text-on-snap-yellow px-3 py-1 font-label text-label-sm hover:bg-snap-soft">Valider</button>
+                  </td>
+                </tr>
+
+                <tr data-role="merchant" data-status="verified">
+                  <td class="py-3.5 pr-3">
+                    <div class="flex items-center gap-2.5">
+                      <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-primary text-on-primary font-headline text-label-lg">MD</span>
+                      <div>
+                        <span class="block font-title text-on-surface">Moussa Diallo</span>
+                        <span class="block font-label text-label-sm text-on-surface-variant">Shopify / Temu · +221 78 210 44 91</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="py-3.5 px-3"><span class="rounded-full bg-secondary-container text-on-secondary-container px-2.5 py-0.5 font-label text-label-sm">E-commerçant</span></td>
+                  <td class="py-3.5 px-3 text-on-surface-variant">Dakar</td>
+                  <td class="py-3.5 px-3"><span class="rounded-full bg-success-container text-on-success-container px-2.5 py-0.5 font-label text-label-sm">Actif</span></td>
+                  <td class="py-3.5 pl-3 text-right">
+                    <button type="button" class="rounded-full bg-surface-container-low text-primary px-3 py-1 font-label text-label-sm hover:bg-surface-container">Gérer</button>
+                  </td>
+                </tr>
+
+                <tr data-role="forwarder" data-status="suspended">
+                  <td class="py-3.5 pr-3">
+                    <div class="flex items-center gap-2.5">
+                      <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container text-on-surface font-headline text-label-lg">RC</span>
+                      <div>
+                        <span class="block font-title text-on-surface">Rosso Express Cargo</span>
+                        <span class="block font-label text-label-sm text-on-surface-variant">Gratuit · +222 44 19 08 55</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="py-3.5 px-3"><span class="rounded-full bg-primary-container text-on-primary-container px-2.5 py-0.5 font-label text-label-sm">Transitaire</span></td>
+                  <td class="py-3.5 px-3 text-on-surface-variant">Rosso</td>
+                  <td class="py-3.5 px-3"><span class="rounded-full bg-error-container text-on-error-container px-2.5 py-0.5 font-label text-label-sm">Suspendu</span></td>
+                  <td class="py-3.5 pl-3 text-right">
+                    <button type="button" class="rounded-full bg-surface-container-low text-primary px-3 py-1 font-label text-label-sm hover:bg-surface-container">Réactiver</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- KYC Verification Quick Panel -->
+        <aside class="rounded-xl bg-surface-container-lowest border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md shadow-sm">
+          <div class="flex items-center justify-between">
+            <h2 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Vérification KYC prioritaire</h2>
+            <span class="rounded-full bg-warning-container text-on-warning-container px-2.5 py-0.5 font-label text-label-sm">En attente</span>
+          </div>
+
+          <div class="rounded-lg bg-surface-container-low border border-outline-variant p-gutter-md flex flex-col gap-1">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Teranga Fret Dakar</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Corridor Dakar → Port de Nouakchott</span>
+            <span data-design-text-token="label-sm" class="font-mono text-label-sm text-primary tabular-nums">NINEA : SN-DKR-2024-88412</span>
+          </div>
+
+          <ul class="flex flex-col gap-2 font-body text-body-md">
+            <li class="flex items-center justify-between rounded-lg bg-surface-container-low px-3 py-2">
+              <span class="text-on-surface">Agrément Douanier</span>
+              <span class="font-label text-label-sm text-on-success-container">PDF reçu</span>
+            </li>
+            <li class="flex items-center justify-between rounded-lg bg-surface-container-low px-3 py-2">
+              <span class="text-on-surface">Registre de Commerce</span>
+              <span class="font-label text-label-sm text-on-success-container">PDF reçu</span>
+            </li>
+            <li class="flex items-center justify-between rounded-lg bg-surface-container-low px-3 py-2">
+              <span class="text-on-surface">Pièce d&#39;identité gérant</span>
+              <span class="font-label text-label-sm text-on-success-container">Vérifiée</span>
+            </li>
+          </ul>
+
+          <div class="grid grid-cols-2 gap-gutter-sm pt-2">
+            <button type="button" class="rounded-full bg-error-container text-on-error-container py-2.5 font-label text-label-sm hover:opacity-90">
+              Refuser
+            </button>
+            <button type="button" id="approve-kyc-btn" class="rounded-full bg-snap-yellow text-on-snap-yellow py-2.5 font-label text-label-sm hover:bg-snap-soft">
+              Approuver KYC
+            </button>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-auto bg-primary text-on-primary py-gutter-lg px-gutter-lg">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-gutter-md">
+        <span data-design-text-token="body-md" class="font-body text-body-md text-primary-container">TranziLink Administration · Mauritanie &amp; Sénégal</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary-container">Contrôle KYC · Modération · Abonnements</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var tabs = document.querySelectorAll('.user-filter-tab');
+      var rows = document.querySelectorAll('#users-tbody tr');
+      var search = document.getElementById('admin-search');
+      var currentFilter = 'all';
+
+      function applyFilters() {
+        var q = (search.value || '').toLowerCase();
+        rows.forEach(function (row) {
+          var role = row.getAttribute('data-role');
+          var status = row.getAttribute('data-status');
+          var text = row.textContent.toLowerCase();
+          var matchTab = currentFilter === 'all' ||
+            (currentFilter === 'pending' ? status === 'pending' : role === currentFilter);
+          var matchQuery = !q || text.indexOf(q) !== -1;
+          row.hidden = !(matchTab && matchQuery);
+        });
+      }
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          currentFilter = tab.getAttribute('data-filter');
+          tabs.forEach(function (t) {
+            t.setAttribute('aria-selected', 'false');
+            t.classList.remove('bg-primary', 'text-on-primary');
+            t.classList.add('text-on-surface-variant');
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.classList.add('bg-primary', 'text-on-primary');
+          tab.classList.remove('text-on-surface-variant');
+          applyFilters();
+        });
+      });
+
+      search.addEventListener('input', applyFilters);
+
+      var approveBtn = document.getElementById('approve-kyc-btn');
+      if (approveBtn) {
+        approveBtn.addEventListener('click', function () {
+          approveBtn.textContent = 'Approuvé ✓';
+          approveBtn.classList.remove('bg-snap-yellow', 'text-on-snap-yellow');
+          approveBtn.classList.add('bg-success-container', 'text-on-success-container');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

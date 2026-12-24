@@ -1,0 +1,205 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TranziLink — Messagerie Directe</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#16324A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E8F2FF',
+        'on-primary-container': '#16324A',
+        'secondary': '#B45000',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFEEE0',
+        'on-secondary-container': '#693C00',
+        'amazon-orange': '#FF9900',
+        'on-amazon-orange': '#16324A',
+        'snap-yellow': '#FFFC00',
+        'on-snap-yellow': '#16324A',
+        'snap-soft': '#FFF59D',
+        'on-snap-soft': '#16324A',
+        'surface': '#F6F8FA',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#EFF3F6',
+        'surface-container': '#E4EBF0',
+        'surface-container-high': '#D8E2EA',
+        'on-surface': '#16324A',
+        'on-surface-variant': '#47617B',
+        'outline': '#60748B',
+        'outline-variant': '#D0DCE6',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '14px',
+        'lg': '18px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Shared Pill Header -->
+    <header class="w-full max-w-7xl mx-auto px-gutter-lg pt-gutter-lg">
+      <nav aria-label="Navigation principale" class="rounded-full bg-primary text-on-primary px-gutter-lg py-3 flex items-center justify-between gap-gutter-md shadow-md">
+        <a href="#" class="flex items-center gap-gutter-sm">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-snap-yellow text-on-snap-yellow">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">directions_boat</span>
+          </span>
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-primary tracking-tight">TranziLink</span>
+        </a>
+        <div class="hidden md:flex items-center gap-gutter-xl">
+          <a href="#" data-design-text-token="label-lg" class="font-label text-label-lg text-on-primary hover:text-snap-yellow">Corridors</a>
+          <a href="#" data-design-text-token="label-lg" class="font-label text-label-lg text-on-primary hover:text-snap-yellow">Comparateur</a>
+          <a href="#" data-design-text-token="label-lg" class="font-label text-label-lg text-on-primary hover:text-snap-yellow">Suivi colis</a>
+          <a href="#" data-design-text-token="label-lg" class="font-label text-label-lg text-snap-yellow">Messages</a>
+        </div>
+        <img src="images/image_1.png" alt="Moussa Diallo" class="w-9 h-9 rounded-full object-cover border border-snap-yellow">
+      </nav>
+    </header>
+
+    <main class="flex-1 w-full max-w-7xl mx-auto px-gutter-lg py-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+      <!-- Left: Conversations -->
+      <aside class="lg:col-span-4 rounded-xl bg-surface-container-lowest border border-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+        <h1 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface px-2 pt-1">Conversations (3)</h1>
+
+        <button type="button" class="w-full text-left rounded-lg bg-primary-container p-gutter-md flex items-center gap-gutter-sm">
+          <img src="images/image_2.png" alt="Atlantique Transit" class="w-11 h-11 rounded-full object-cover shrink-0">
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Atlantique Transit</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">10:42</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant truncate">Devis #DV-204 envoyé · 48 580 MRU</p>
+          </div>
+        </button>
+
+        <button type="button" class="w-full text-left rounded-lg hover:bg-surface-container-low p-gutter-md flex items-center gap-gutter-sm">
+          <span class="w-11 h-11 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-headline text-title-md shrink-0">SF</span>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Sénégal Fret Express</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Hier</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant truncate">Départ camion Rosso confirmé mardi</p>
+          </div>
+        </button>
+      </aside>
+
+      <!-- Right: Structured Quote & Messages -->
+      <section class="lg:col-span-8 rounded-xl bg-surface-container-lowest border border-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+        <header class="flex items-center justify-between pb-gutter-md border-b border-outline-variant">
+          <div class="flex items-center gap-gutter-sm">
+            <img src="images/image_2.png" alt="Oumar Ould Sidibé" class="w-11 h-11 rounded-full object-cover">
+            <div>
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Atlantique Transit Mauritanie</h2>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-success-container">En ligne · Corridor Dakar → Nouakchott</span>
+            </div>
+          </div>
+          <span class="rounded-full bg-snap-yellow text-on-snap-yellow px-3 py-1 font-label text-label-sm">
+            <span data-design-text-token="label-sm">Devis vérifié</span>
+          </span>
+        </header>
+
+        <div class="flex flex-col gap-gutter-md">
+          <!-- Pinned Quote Card inside Chat -->
+          <article class="rounded-xl bg-surface-container-low border border-outline-variant p-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+            <div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary">Offre ferme #DV-204 · Valable 48h</span>
+              <h3 data-design-text-token="title-lg" class="font-mono text-title-lg text-on-surface tabular-nums">48 580 MRU TTC</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">2.4 m³ Maritime LCL + Dédouanement Port de l&#39;Amitié + Livraison boutique</p>
+            </div>
+            <button type="button" class="rounded-full bg-snap-yellow text-on-snap-yellow px-gutter-lg py-2.5 font-label text-label-lg hover:bg-snap-soft">
+              <span data-design-text-token="label-lg">Accepter l&#39;offre</span>
+            </button>
+          </article>
+
+          <div class="self-start max-w-lg rounded-xl bg-surface-container-low px-gutter-md py-3">
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Bonjour Moussa, nous avons réservé 2.4 m³ sur le prochain navire au départ de Dakar. Tout est inclus jusqu&#39;à votre boutique.</p>
+          </div>
+        </div>
+
+        <form class="flex items-center gap-gutter-sm pt-gutter-md border-t border-outline-variant">
+          <input type="text" placeholder="Écrire un message à Atlantique Transit..." aria-label="Message" class="flex-1 rounded-full bg-surface-container-low border border-outline-variant px-gutter-md py-3 font-body text-body-md text-on-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+          <button type="button" class="rounded-full bg-primary text-on-primary px-gutter-lg py-3 font-label text-label-lg">
+            <span data-design-text-token="label-lg">Envoyer</span>
+          </button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+
+</body></html>

@@ -21,3 +21,6 @@ next-env.d.ts
 amp
 node-compile-cache/
 
+# Raw downloaded design archive (extracted files are tracked in Git)
+docs/design-system/*.zip
+

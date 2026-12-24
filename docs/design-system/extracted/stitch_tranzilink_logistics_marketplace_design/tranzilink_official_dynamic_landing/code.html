@@ -1,0 +1,491 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TranziLink — La marketplace du fret en Afrique de l&#39;Ouest</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#16324A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E8F2FF',
+        'on-primary-container': '#16324A',
+        'secondary': '#B45000',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFEEE0',
+        'on-secondary-container': '#693C00',
+        'amazon-orange': '#FF9900',
+        'on-amazon-orange': '#16324A',
+        'snap-yellow': '#FFFC00',
+        'on-snap-yellow': '#16324A',
+        'snap-soft': '#FFF59D',
+        'on-snap-soft': '#16324A',
+        'surface': '#F6F8FA',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#EFF3F6',
+        'surface-container': '#E4EBF0',
+        'surface-container-high': '#D8E2EA',
+        'on-surface': '#16324A',
+        'on-surface-variant': '#47617B',
+        'outline': '#60748B',
+        'outline-variant': '#D0DCE6',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '14px',
+        'lg': '18px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes floatSlow {
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+      50% { transform: translate3d(0, -14px, 0) rotate(2deg); }
+    }
+    @keyframes floatReverse {
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+      50% { transform: translate3d(0, 12px, 0) rotate(-2deg); }
+    }
+    .animate-float-slow { animation: floatSlow 6s ease-in-out infinite; }
+    .animate-float-reverse { animation: floatReverse 7s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-float-slow, .animate-float-reverse { animation: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="min-h-[1024px] flex flex-col relative overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top Floating Pill Navbar -->
+    <header class="w-full max-w-7xl mx-auto px-gutter-lg pt-gutter-lg relative z-20">
+      <nav aria-label="Navigation principale" class="rounded-full bg-primary text-on-primary px-gutter-lg py-3 flex items-center justify-between gap-gutter-md shadow-md">
+        <a href="#" class="flex items-center gap-gutter-sm">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-snap-yellow text-on-snap-yellow">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">directions_boat</span>
+          </span>
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-primary tracking-tight">TranziLink</span>
+        </a>
+
+        <div class="hidden md:flex items-center gap-gutter-xl">
+          <a href="#comparateur" data-design-text-token="label-lg" class="font-label text-label-lg text-on-primary hover:text-snap-yellow transition-colors duration-state-change">Comparateur</a>
+          <a href="#corridors" data-design-text-token="label-lg" class="font-label text-label-lg text-on-primary hover:text-snap-yellow transition-colors duration-state-change">Corridors</a>
+          <a href="#confiance" data-design-text-token="label-lg" class="font-label text-label-lg text-on-primary hover:text-snap-yellow transition-colors duration-state-change">Fiabilité</a>
+          <a href="#" data-design-text-token="label-lg" class="font-label text-label-lg text-on-primary hover:text-snap-yellow transition-colors duration-state-change">Transitaires</a>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" class="hidden sm:inline-flex items-center justify-center rounded-full border border-outline px-gutter-md py-2 font-label text-label-lg text-on-primary hover:bg-on-surface-variant transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Connexion</span>
+          </button>
+          <button type="button" class="inline-flex items-center justify-center rounded-full bg-snap-yellow text-on-snap-yellow px-gutter-lg py-2 font-label text-label-lg hover:bg-snap-soft transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Publier un tarif</span>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Dynamic Hero with Floating 3D-Style Logistics Elements -->
+    <section class="relative w-full max-w-7xl mx-auto px-gutter-lg pt-section pb-gutter-xl flex flex-col items-center gap-gutter-xl">
+      <!-- Background Animated Maritime Routes + 3D Containers & Anchor -->
+      <div aria-hidden="true" class="absolute inset-0 pointer-events-none overflow-hidden z-0">
+        <!-- Dotted Maritime Route Arcs -->
+        <svg viewBox="0 0 1200 560" class="w-full h-full opacity-50" fill="none">
+          <path d="M-40 380 Q 320 120 640 240 T 1260 160" stroke="#FF9900" stroke-width="2.5" stroke-dasharray="8 8"></path>
+          <path d="M80 490 Q 440 340 780 410 T 1220 310" stroke="#7993B0" stroke-width="2" stroke-dasharray="6 8"></path>
+          <circle cx="320" cy="215" r="6" fill="#FF9900"></circle>
+          <circle cx="780" cy="410" r="6" fill="#16324A"></circle>
+        </svg>
+
+        <!-- Floating 3D Isometric Shipping Container (Left) -->
+        <div class="hidden lg:block absolute top-16 left-6 w-36 h-36 animate-float-slow">
+          <svg viewBox="0 0 140 140" class="w-full h-full drop-shadow-md" fill="none">
+            <!-- Top facet -->
+            <polygon points="70,18 122,44 70,70 18,44" fill="#FFB86F"></polygon>
+            <!-- Left facet -->
+            <polygon points="18,44 70,70 70,118 18,92" fill="#FF9900"></polygon>
+            <!-- Right facet -->
+            <polygon points="70,70 122,44 122,92 70,118" fill="#B45000"></polygon>
+            <!-- Corrugation ribs -->
+            <line x1="34" y1="53" x2="34" y2="99" stroke="#FFEEE0" stroke-width="3" stroke-linecap="round"></line>
+            <line x1="50" y1="61" x2="50" y2="107" stroke="#FFEEE0" stroke-width="3" stroke-linecap="round"></line>
+            <line x1="88" y1="62" x2="88" y2="108" stroke="#693C00" stroke-width="3" stroke-linecap="round"></line>
+            <line x1="104" y1="54" x2="104" y2="100" stroke="#693C00" stroke-width="3" stroke-linecap="round"></line>
+          </svg>
+        </div>
+
+        <!-- Floating 3D-Style Maritime Anchor (Top Right) -->
+        <div class="hidden lg:block absolute top-12 right-10 w-28 h-28 animate-float-reverse">
+          <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-md" fill="none">
+            <circle cx="60" cy="24" r="10" stroke="#16324A" stroke-width="7" fill="#FFFC00"></circle>
+            <line x1="60" y1="34" x2="60" y2="94" stroke="#16324A" stroke-width="8" stroke-linecap="round"></line>
+            <line x1="38" y1="52" x2="82" y2="52" stroke="#16324A" stroke-width="7" stroke-linecap="round"></line>
+            <path d="M24 72 C24 94, 46 102, 60 94 C74 102, 96 94, 96 72" stroke="#16324A" stroke-width="8" stroke-linecap="round" fill="none"></path>
+            <polygon points="18,74 28,62 34,76" fill="#FF9900"></polygon>
+            <polygon points="102,74 92,62 86,76" fill="#FF9900"></polygon>
+          </svg>
+        </div>
+
+        <!-- Floating 3D Cargo Crate (Bottom Right) -->
+        <div class="hidden lg:block absolute bottom-10 right-20 w-28 h-28 animate-float-slow">
+          <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-md" fill="none">
+            <polygon points="60,16 102,38 60,60 18,38" fill="#FFF59D"></polygon>
+            <polygon points="18,38 60,60 60,102 18,80" fill="#FFFC00"></polygon>
+            <polygon points="60,60 102,38 102,80 60,102" fill="#E2C62D"></polygon>
+            <path d="M38 28 L80 50" stroke="#16324A" stroke-width="4" stroke-linecap="round"></path>
+          </svg>
+        </div>
+
+        <!-- Floating Platform Badge: Alibaba (Mid Left) -->
+        <div class="hidden lg:flex items-center gap-2.5 absolute top-56 left-8 rounded-2xl bg-surface-container-lowest border border-outline-variant px-3.5 py-2 shadow-md animate-float-reverse">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-amazon-orange text-on-primary">
+            <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none">
+              <path d="M6 9.5C6 6.8 8.4 5 12 5C15.6 5 18 6.8 18 9.5V16.5C18 17.6 17.1 18.5 16 18.5H8C6.9 18.5 6 17.6 6 16.5V9.5Z" stroke="#FFFFFF" stroke-width="2"></path>
+              <path d="M9.5 12.2C9.5 10.9 10.6 10 12 10C13.4 10 14.5 10.9 14.5 12.2C14.5 13.5 13.4 14.4 12 14.4C10.6 14.4 9.5 13.5 9.5 12.2Z" fill="#FFFFFF"></path>
+            </svg>
+          </span>
+          <span class="font-headline text-label-lg text-on-surface">Alibaba</span>
+        </div>
+
+        <!-- Floating Platform Badge: Shein (Bottom Left) -->
+        <div class="hidden lg:flex items-center gap-2.5 absolute bottom-28 left-14 rounded-2xl bg-surface-container-lowest border border-outline-variant px-3.5 py-2 shadow-md animate-float-slow">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-primary text-on-primary">
+            <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none">
+              <path d="M15.5 7.5C14.5 6.5 13.2 6 11.8 6C9.6 6 8 7.3 8 9.1C8 10.9 9.5 11.7 12 12.3C14.6 12.9 16 13.8 16 15.7C16 17.6 14.3 19 11.9 19C10.2 19 8.7 18.3 7.7 17.2" stroke="#FFFC00" stroke-width="2.4" stroke-linecap="round"></path>
+            </svg>
+          </span>
+          <span class="font-headline text-label-lg text-on-surface">Shein</span>
+        </div>
+
+        <!-- Floating Platform Badge: Temu (Mid Right) -->
+        <div class="hidden lg:flex items-center gap-2.5 absolute top-48 right-10 rounded-2xl bg-surface-container-lowest border border-outline-variant px-3.5 py-2 shadow-md animate-float-reverse">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-secondary text-on-secondary">
+            <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none">
+              <rect x="5" y="7" width="14" height="12" rx="3" stroke="#FFFFFF" stroke-width="2"></rect>
+              <path d="M8.5 11H15.5M12 11V16" stroke="#FFFC00" stroke-width="2.2" stroke-linecap="round"></path>
+            </svg>
+          </span>
+          <span class="font-headline text-label-lg text-on-surface">Temu</span>
+        </div>
+
+        <!-- Floating Platform Badge: Shopify (Bottom Right) -->
+        <div class="hidden lg:flex items-center gap-2.5 absolute bottom-44 right-12 rounded-2xl bg-surface-container-lowest border border-outline-variant px-3.5 py-2 shadow-md animate-float-slow">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-success text-on-success">
+            <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none">
+              <path d="M7 8.5L17 7.5L18.5 18.5L6 19.5L7 8.5Z" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"></path>
+              <path d="M9.5 8.2C9.5 6.4 10.6 5 12 5C13.4 5 14.5 6.4 14.5 8" stroke="#FFFC00" stroke-width="2" stroke-linecap="round"></path>
+            </svg>
+          </span>
+          <span class="font-headline text-label-lg text-on-surface">Shopify</span>
+        </div>
+      </div>
+
+      <!-- Foreground Hero Content -->
+      <div class="relative z-10 max-w-3xl text-center flex flex-col items-center gap-gutter-lg">
+        <span class="inline-flex items-center gap-gutter-xs rounded-full bg-secondary-container text-on-secondary-container px-gutter-md py-1.5 font-label text-label-sm">
+          <span class="material-symbols-outlined text-label-lg text-secondary" aria-hidden="true">verified</span>
+          <span data-design-text-token="label-sm">Mauritanie · Sénégal · Fret Maritime, Routier &amp; Aérien</span>
+        </span>
+
+        <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
+          Le fret ouest-africain à prix affichés, sans appels flous.
+        </h1>
+
+        <p data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface-variant max-w-prose text-balance">
+          Comparer les transitaires, vérifier et réserver en 3 minutes
+        </p>
+
+        <div class="flex flex-wrap items-center justify-center gap-gutter-md">
+          <a href="#comparateur" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-snap-yellow text-on-snap-yellow px-gutter-xl py-3.5 font-label text-label-lg shadow-sm hover:bg-snap-soft transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Comparer les transitaires</span>
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_forward</span>
+          </a>
+          <button type="button" class="inline-flex items-center justify-center rounded-full bg-surface-container-lowest text-primary border border-outline-variant px-gutter-xl py-3.5 font-label text-label-lg hover:bg-surface-container-low transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Espace transitaire PME</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Corridor Search Bar -->
+      <div id="corridors" class="relative z-10 w-full max-w-4xl rounded-xl bg-surface-container-lowest border border-outline-variant p-gutter-md shadow-md">
+        <form class="grid grid-cols-1 md:grid-cols-4 gap-gutter-md items-end">
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Port / Ville de départ</span>
+            <select class="rounded-md bg-surface-container-low border border-outline-variant px-3 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+              <option>Dakar, Sénégal</option>
+              <option>Guangzhou, Chine</option>
+              <option>Casablanca, Maroc</option>
+              <option>Dubaï, EAU</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Destination</span>
+            <select class="rounded-md bg-surface-container-low border border-outline-variant px-3 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+              <option>Port de Nouakchott, MR</option>
+              <option>Port de Dakar, SN</option>
+              <option>Aéroport Oumtounsy, MR</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Cargaison</span>
+            <select class="rounded-md bg-surface-container-low border border-outline-variant px-3 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+              <option>Groupage LCL (2.4 m³)</option>
+              <option>Conteneur 20&#39; (FCL)</option>
+              <option>Fret Aérien (150 kg)</option>
+            </select>
+          </label>
+          <button type="button" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-amazon-orange text-on-amazon-orange px-gutter-lg py-3 font-label text-label-lg hover:bg-secondary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">search</span>
+            <span data-design-text-token="label-lg">Voir les offres</span>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Interactive Comparison Preview -->
+    <section id="comparateur" class="w-full max-w-6xl mx-auto px-gutter-lg py-gutter-xl">
+      <div class="rounded-xl bg-surface-container-lowest border border-outline-variant p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Comparateur en direct · Dakar → Nouakchott</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Sélectionnez un mode de transport pour comparer les tarifs vérifiés</p>
+          </div>
+
+          <!-- Interactive Mode Tabs -->
+          <div role="tablist" aria-label="Mode de transport" class="inline-flex rounded-full bg-surface-container-low p-1 gap-1">
+            <button type="button" role="tab" aria-selected="true" data-mode="maritime" class="mode-tab rounded-full bg-primary text-on-primary px-gutter-md py-2 font-label text-label-sm transition-colors duration-state-change">
+              Maritime LCL
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-mode="routier" class="mode-tab rounded-full text-on-surface-variant px-gutter-md py-2 font-label text-label-sm hover:text-primary transition-colors duration-state-change">
+              Routier Rosso
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-mode="aerien" class="mode-tab rounded-full text-on-surface-variant px-gutter-md py-2 font-label text-label-sm hover:text-primary transition-colors duration-state-change">
+              Fret Aérien
+            </button>
+          </div>
+        </div>
+
+        <!-- Comparison Cards Grid -->
+        <div id="comparison-grid" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
+          <article class="rounded-lg bg-surface-container-low border border-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-2">
+                <h3 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Atlantique Transit</h3>
+                <span class="rounded-full bg-snap-yellow text-on-snap-yellow px-2.5 py-0.5 font-label text-label-sm">Vérifié</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Dédouanement Port de l&#39;Amitié inclus</p>
+            </div>
+            <div class="flex items-end justify-between pt-gutter-sm border-t border-outline-variant">
+              <div>
+                <span data-design-text-token="headline-md" class="font-mono text-headline-md text-primary tabular-nums">19 200 MRU</span>
+                <span data-design-text-token="label-sm" class="block font-label text-label-sm text-on-success-container">4–5 jours · ★ 4.9</span>
+              </div>
+              <button type="button" class="rounded-full bg-snap-yellow text-on-snap-yellow px-gutter-md py-2 font-label text-label-sm">Choisir</button>
+            </div>
+          </article>
+
+          <article class="rounded-lg bg-surface-container-low border border-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-2">
+                <h3 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Sahel Cargo</h3>
+                <span class="rounded-full bg-snap-yellow text-on-snap-yellow px-2.5 py-0.5 font-label text-label-sm">Vérifié</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Assurance marchandise &amp; entrepôt NKC</p>
+            </div>
+            <div class="flex items-end justify-between pt-gutter-sm border-t border-outline-variant">
+              <div>
+                <span data-design-text-token="headline-md" class="font-mono text-headline-md text-primary tabular-nums">20 800 MRU</span>
+                <span data-design-text-token="label-sm" class="block font-label text-label-sm text-on-surface-variant">5–6 jours · ★ 4.8</span>
+              </div>
+              <button type="button" class="rounded-full bg-primary text-on-primary px-gutter-md py-2 font-label text-label-sm">Devis</button>
+            </div>
+          </article>
+
+          <article class="rounded-lg bg-surface-container-low border border-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-2">
+                <h3 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Mauritanie Fret</h3>
+                <span class="rounded-full bg-secondary-container text-on-secondary-container px-2.5 py-0.5 font-label text-label-sm">Express</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Départ garanti chaque mardi &amp; vendredi</p>
+            </div>
+            <div class="flex items-end justify-between pt-gutter-sm border-t border-outline-variant">
+              <div>
+                <span data-design-text-token="headline-md" class="font-mono text-headline-md text-primary tabular-nums">21 500 MRU</span>
+                <span data-design-text-token="label-sm" class="block font-label text-label-sm text-on-surface-variant">3–4 jours · ★ 4.7</span>
+              </div>
+              <button type="button" class="rounded-full bg-primary text-on-primary px-gutter-md py-2 font-label text-label-sm">Devis</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust-Building Metrics -->
+    <section id="confiance" class="w-full max-w-6xl mx-auto px-gutter-lg pb-section">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+        <article class="rounded-xl bg-surface-container-lowest border border-outline-variant p-gutter-lg flex flex-col gap-gutter-xs h-full">
+          <span data-design-text-token="headline-lg" class="font-mono text-headline-lg text-primary tabular-nums">3 min</span>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Pour comparer &amp; réserver</span>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Au lieu de plusieurs jours d&#39;appels informels.</p>
+        </article>
+        <article class="rounded-xl bg-surface-container-lowest border border-outline-variant p-gutter-lg flex flex-col gap-gutter-xs h-full">
+          <span data-design-text-token="headline-lg" class="font-mono text-headline-lg text-secondary tabular-nums">42+</span>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Transitaires vérifiés</span>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Agrément douanier contrôlé à Nouakchott et Dakar.</p>
+        </article>
+        <article class="rounded-xl bg-surface-container-lowest border border-outline-variant p-gutter-lg flex flex-col gap-gutter-xs h-full">
+          <span data-design-text-token="headline-lg" class="font-mono text-headline-lg text-primary tabular-nums">100 %</span>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Tarifs affichés TTC</span>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Fret, port et dédouanement détaillés avant contact.</p>
+        </article>
+        <article class="rounded-xl bg-surface-container-lowest border border-outline-variant p-gutter-lg flex flex-col gap-gutter-xs h-full">
+          <span data-design-text-token="headline-lg" class="font-mono text-headline-lg text-on-success-container tabular-nums">4.9 ★</span>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Satisfaction marchands</span>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Basé sur 680+ expéditions livrées ce trimestre.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Footer (Deep Maritime Slate, zero black) -->
+    <footer class="mt-auto bg-primary text-on-primary py-gutter-xl px-gutter-lg">
+      <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-snap-yellow text-on-snap-yellow">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">directions_boat</span>
+          </span>
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-on-primary">TranziLink · Mauritanie &amp; Sénégal</span>
+        </div>
+        <span data-design-text-token="body-md" class="font-body text-body-md text-primary-container">Nouakchott · Dakar · Casablanca · Guangzhou</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var data = {
+        maritime: [
+          { name: 'Atlantique Transit', badge: 'Vérifié', desc: "Dédouanement Port de l'Amitié inclus", price: '19 200 MRU', meta: '4–5 jours · ★ 4.9', cta: 'Choisir', primary: true },
+          { name: 'Sahel Cargo', badge: 'Vérifié', desc: 'Assurance marchandise & entrepôt NKC', price: '20 800 MRU', meta: '5–6 jours · ★ 4.8', cta: 'Devis', primary: false },
+          { name: 'Mauritanie Fret', badge: 'Express', desc: 'Départ garanti chaque mardi & vendredi', price: '21 500 MRU', meta: '3–4 jours · ★ 4.7', cta: 'Devis', primary: false }
+        ],
+        routier: [
+          { name: 'Sénégal Fret Express', badge: 'Vérifié', desc: 'Passage Rosso sécurisé · GPS camion', price: '22 500 MRU', meta: '48–72h · ★ 4.7', cta: 'Choisir', primary: true },
+          { name: 'Trans-Sahara Logistique', badge: 'Rapide', desc: 'Livraison directe boutique Tevragh-Zeina', price: '24 000 MRU', meta: '48h · ★ 4.8', cta: 'Devis', primary: false },
+          { name: 'Corridor Ouest PME', badge: 'Vérifié', desc: 'Groupage palettes et colis e-commerce', price: '21 900 MRU', meta: '3 jours · ★ 4.6', cta: 'Devis', primary: false }
+        ],
+        aerien: [
+          { name: 'Air Fret Oumtounsy', badge: 'Vérifié', desc: 'Vol cargo quotidien · Dédouanement 4h', price: '320 MRU / kg', meta: '24–48h · ★ 4.9', cta: 'Choisir', primary: true },
+          { name: 'Dakar Sky Cargo', badge: 'Express', desc: 'Idéal électronique, textile et pièces urgentes', price: '345 MRU / kg', meta: '24h · ★ 4.8', cta: 'Devis', primary: false },
+          { name: 'Maghreb Air Transit', badge: 'Vérifié', desc: 'Liaison Casablanca – Dakar – Nouakchott', price: '310 MRU / kg', meta: '48h · ★ 4.7', cta: 'Devis', primary: false }
+        ]
+      };
+      var tabs = document.querySelectorAll('.mode-tab');
+      var grid = document.getElementById('comparison-grid');
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          tabs.forEach(function (t) {
+            t.setAttribute('aria-selected', 'false');
+            t.classList.remove('bg-primary', 'text-on-primary');
+            t.classList.add('text-on-surface-variant');
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.classList.add('bg-primary', 'text-on-primary');
+          tab.classList.remove('text-on-surface-variant');
+          var items = data[tab.getAttribute('data-mode')] || data.maritime;
+          grid.innerHTML = items.map(function (item) {
+            var btnCls = item.primary ? 'bg-snap-yellow text-on-snap-yellow' : 'bg-primary text-on-primary';
+            return '<article class="rounded-lg bg-surface-container-low border border-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">' +
+              '<div class="flex flex-col gap-gutter-xs">' +
+                '<div class="flex items-center justify-between gap-2">' +
+                  '<h3 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">' + item.name + '</h3>' +
+                  '<span class="rounded-full bg-snap-yellow text-on-snap-yellow px-2.5 py-0.5 font-label text-label-sm">' + item.badge + '</span>' +
+                '</div>' +
+                '<p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">' + item.desc + '</p>' +
+              '</div>' +
+              '<div class="flex items-end justify-between pt-gutter-sm border-t border-outline-variant">' +
+                '<div>' +
+                  '<span data-design-text-token="headline-md" class="font-mono text-headline-md text-primary tabular-nums">' + item.price + '</span>' +
+                  '<span data-design-text-token="label-sm" class="block font-label text-label-sm text-on-success-container">' + item.meta + '</span>' +
+                '</div>' +
+                '<button type="button" class="rounded-full ' + btnCls + ' px-gutter-md py-2 font-label text-label-sm">' + item.cta + '</button>' +
+              '</div>' +
+            '</article>';
+          }).join('');
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
