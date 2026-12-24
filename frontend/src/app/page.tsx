@@ -1,193 +1,259 @@
-// Default welcome page for the izi kit starter.
-//
-// Replace this file with your real homepage as soon as you're oriented.
-// This file exists so a fresh fork shows something useful at `/` instead of a
-// blank page — it's a server component that reads env at request time and
-// shows which optional providers are configured.
-//
-// Design-swappable: uses minimal Tailwind utilities; rip the JSX out and write
-// your own homepage. The starter ships no UI components by design.
+import Link from 'next/link';
+import { prisma } from '@/lib/server/prisma';
+import { Navbar } from '@/components/Navbar';
+import { Footer } from '@/components/Footer';
+import { CorridorSearchBar } from '@/components/CorridorSearchBar';
+import { LandingComparator, type PreviewRoute } from '@/components/LandingComparator';
 
-export const runtime = 'nodejs';
+export const dynamic = 'force-dynamic';
 
-function ConfigRow({ label, ok, hint }: { label: string; ok: boolean; hint: string }) {
-  return (
-    <li className="flex flex-wrap items-center gap-2 py-1.5">
-      <span aria-hidden className={ok ? 'text-emerald-600' : 'text-amber-500'}>
-        {ok ? '✅' : '⚠️ '}
-      </span>
-      <span className="font-mono text-sm">{label}</span>
-      <span className="text-xs text-gray-500">— {hint}</span>
-    </li>
-  );
-}
+export default async function HomePage() {
+  const [routes, forwarderCount, shipmentCount, allCities] = await Promise.all([
+    prisma.forwarderRoute.findMany({
+      where: {
+        isActive: true,
+        forwarder: { status: 'APPROVED' },
+        originCity: 'Dakar',
+        destinationCity: 'Nouakchott',
+      },
+      orderBy: { priceAmount: 'asc' },
+      select: {
+        id: true,
+        originCity: true,
+        destinationCity: true,
+        mode: true,
+        priceAmount: true,
+        priceUnit: true,
+        currency: true,
+        transitDaysMin: true,
+        transitDaysMax: true,
+        customsIncluded: true,
+        departureSchedule: true,
+        badge: true,
+        forwarder: {
+          select: {
+            slug: true,
+            companyName: true,
+            tagline: true,
+            ratingAvg: true,
+            ratingCount: true,
+            plan: true,
+          },
+        },
+      },
+    }),
+    prisma.forwarderProfile.count({ where: { status: 'APPROVED' } }),
+    prisma.shipment.count(),
+    prisma.forwarderRoute.findMany({
+      where: { isActive: true, forwarder: { status: 'APPROVED' } },
+      select: { originCity: true, destinationCity: true },
+    }),
+  ]);
 
-export default function Home() {
-  const env = process.env;
-
-  const required = [
-    { label: 'DATABASE_URL', ok: !!env.DATABASE_URL, hint: 'Postgres (required)' },
-    { label: 'JWT_SECRET', ok: !!env.JWT_SECRET, hint: 'Auth signing key (required)' },
-  ];
-
-  const recommended = [
-    { label: 'ENCRYPTION_KEY', ok: !!env.ENCRYPTION_KEY, hint: 'AES-256-GCM (recommended)' },
-    { label: 'CRON_SECRET', ok: !!env.CRON_SECRET, hint: 'Vercel Cron Bearer (recommended)' },
-    { label: 'DIRECT_URL', ok: !!env.DIRECT_URL, hint: 'For prisma migrate deploy' },
-  ];
-
-  const optional = [
-    {
-      label: 'UPSTASH_REDIS_REST_URL',
-      ok: !!env.UPSTASH_REDIS_REST_URL,
-      hint: 'Redis (rate limit, queue, lockout)',
-    },
-    {
-      label: 'GOOGLE_CLIENT_ID',
-      ok: !!env.GOOGLE_CLIENT_ID,
-      hint: 'Sign in with Google (OAuth)',
-    },
-    { label: 'RESEND_API_KEY', ok: !!env.RESEND_API_KEY, hint: 'Email sender' },
-    { label: 'EMAIL_FROM', ok: !!env.EMAIL_FROM, hint: 'Verified sender address' },
-    {
-      label: 'CLOUDINARY_CLOUD_NAME',
-      ok: !!env.CLOUDINARY_CLOUD_NAME,
-      hint: 'Cloudinary file / media storage',
-    },
-    { label: 'BICTORYS_API_KEY', ok: !!env.BICTORYS_API_KEY, hint: 'Mobile money payments' },
-    { label: 'SENTRY_DSN', ok: !!env.SENTRY_DSN, hint: 'Error reporting + traces' },
-  ];
+  const origins = Array.from(new Set(allCities.map((c) => c.originCity))).sort();
+  const destinations = Array.from(new Set(allCities.map((c) => c.destinationCity))).sort();
+  const previewRoutes: PreviewRoute[] = routes;
 
   return (
-    <main className="mx-auto max-w-3xl px-6 py-12 font-sans text-gray-900">
-      <header>
-        <h1 className="text-3xl font-bold tracking-tight">izi kit</h1>
-        <p className="mt-2 text-gray-600">
-          Headless Next.js 16 starter — auth, payments, admin, webhooks, cron.
-          <br />
-          You&rsquo;re seeing this default page because{' '}
-          <code className="rounded bg-gray-100 px-1.5 py-0.5 text-sm">
-            frontend/src/app/page.tsx
-          </code>{' '}
-          hasn&rsquo;t been replaced yet.
-        </p>
-      </header>
+    <div className="min-h-screen flex flex-col relative overflow-x-hidden bg-surface">
+      <Navbar />
 
-      {/* ─── Beginner: what to type next ───────────────────────────────── */}
-      <section className="mt-10 rounded-lg border border-emerald-200 bg-emerald-50 p-5">
-        <h2 className="text-lg font-semibold text-emerald-900">
-          👋 New here? Open this project in Claude Code and type:
-        </h2>
-        <pre className="mt-3 overflow-x-auto rounded bg-white p-3 text-sm">/setup-kit</pre>
-        <p className="mt-3 text-sm text-emerald-900">
-          The <code>/setup-kit</code> skill audits your environment, installs what it can (pnpm via
-          Corepack, secrets), and walks you through plugging a <strong>Neon Postgres</strong>{' '}
-          connection string — the kit is tuned for Neon&rsquo;s serverless behavior (other Postgres
-          providers work but need user-side tuning). Then just{' '}
-          <strong>describe what you want to build to Claude</strong> (in French or English). The 40
-          routes (auth, payments, admin, webhooks, cron, uploads) are already wired — you only talk
-          about your product, not the plumbing. See <code>WORKFLOW.md</code> for the full
-          vibe-coding flow.
-        </p>
-      </section>
+      <main className="flex-1">
+        {/* Hero — exact Stitch design translation */}
+        <section className="relative w-full max-w-7xl mx-auto px-4 md:px-6 pt-10 md:pt-14 pb-8 md:pb-12 flex flex-col items-center gap-8 md:gap-10">
+          {/* Decorative Maritime Routes + Floating Isometric Graphics (desktop only) */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 pointer-events-none overflow-hidden z-0"
+          >
+            <svg viewBox="0 0 1200 560" className="w-full h-full opacity-50" fill="none">
+              <path
+                d="M-40 380 Q 320 120 640 240 T 1260 160"
+                stroke="#FF9900"
+                strokeWidth="2.5"
+                strokeDasharray="8 8"
+              />
+              <path
+                d="M80 490 Q 440 340 780 410 T 1220 310"
+                stroke="#7993B0"
+                strokeWidth="2"
+                strokeDasharray="6 8"
+              />
+              <circle cx="320" cy="215" r="6" fill="#FF9900" />
+              <circle cx="780" cy="410" r="6" fill="#16324A" />
+            </svg>
 
-      {/* ─── Live backend probes ──────────────────────────────────────── */}
-      <section className="mt-10">
-        <h2 className="text-xl font-semibold">Backend status</h2>
-        <p className="mt-1 text-sm text-gray-600">
-          Live JSON probes — open these in a new tab to confirm everything is up.
-        </p>
-        <ul className="mt-3 space-y-1">
-          <li>
-            <a
-              href="/api/health"
-              target="_blank"
-              rel="noreferrer"
-              className="text-blue-600 underline"
-            >
-              /api/health
-            </a>{' '}
-            <span className="text-xs text-gray-500">— liveness (always responds)</span>
-          </li>
-          <li>
-            <a
-              href="/api/readyz"
-              target="_blank"
-              rel="noreferrer"
-              className="text-blue-600 underline"
-            >
-              /api/readyz
-            </a>{' '}
-            <span className="text-xs text-gray-500">
-              — readiness (DB + Redis probes, 503 if either is down)
+            {/* Isometric Shipping Container (Left) */}
+            <div className="hidden lg:block absolute top-14 left-6 w-32 h-32 animate-[floatSlow_6s_ease-in-out_infinite]">
+              <svg viewBox="0 0 140 140" className="w-full h-full drop-shadow-md" fill="none">
+                <polygon points="70,18 122,44 70,70 18,44" fill="#FFB86F" />
+                <polygon points="18,44 70,70 70,118 18,92" fill="#FF9900" />
+                <polygon points="70,70 122,44 122,92 70,118" fill="#B45000" />
+                <line x1="34" y1="53" x2="34" y2="99" stroke="#FFEEE0" strokeWidth="3" strokeLinecap="round" />
+                <line x1="50" y1="61" x2="50" y2="107" stroke="#FFEEE0" strokeWidth="3" strokeLinecap="round" />
+                <line x1="88" y1="62" x2="88" y2="108" stroke="#693C00" strokeWidth="3" strokeLinecap="round" />
+                <line x1="104" y1="54" x2="104" y2="100" stroke="#693C00" strokeWidth="3" strokeLinecap="round" />
+              </svg>
+            </div>
+
+            {/* Maritime Anchor (Top Right) */}
+            <div className="hidden lg:block absolute top-10 right-10 w-24 h-24 animate-[floatReverse_7s_ease-in-out_infinite]">
+              <svg viewBox="0 0 120 120" className="w-full h-full drop-shadow-md" fill="none">
+                <circle cx="60" cy="24" r="10" stroke="#16324A" strokeWidth="7" fill="#FFFC00" />
+                <line x1="60" y1="34" x2="60" y2="94" stroke="#16324A" strokeWidth="8" strokeLinecap="round" />
+                <line x1="38" y1="52" x2="82" y2="52" stroke="#16324A" strokeWidth="7" strokeLinecap="round" />
+                <path
+                  d="M24 72 C24 94, 46 102, 60 94 C74 102, 96 94, 96 72"
+                  stroke="#16324A"
+                  strokeWidth="8"
+                  strokeLinecap="round"
+                  fill="none"
+                />
+                <polygon points="18,74 28,62 34,76" fill="#FF9900" />
+                <polygon points="102,74 92,62 86,76" fill="#FF9900" />
+              </svg>
+            </div>
+
+            {/* Cargo Crate (Bottom Right) */}
+            <div className="hidden lg:block absolute bottom-10 right-16 w-24 h-24 animate-[floatSlow_6s_ease-in-out_infinite]">
+              <svg viewBox="0 0 120 120" className="w-full h-full drop-shadow-md" fill="none">
+                <polygon points="60,16 102,38 60,60 18,38" fill="#FFF59D" />
+                <polygon points="18,38 60,60 60,102 18,80" fill="#FFFC00" />
+                <polygon points="60,60 102,38 102,80 60,102" fill="#E2C62D" />
+                <path d="M38 28 L80 50" stroke="#16324A" strokeWidth="4" strokeLinecap="round" />
+              </svg>
+            </div>
+
+            {/* Floating Sourcing Badges */}
+            <div className="hidden lg:flex items-center gap-2.5 absolute top-52 left-8 rounded-2xl bg-surface-container-lowest border border-outline-variant px-3.5 py-2 shadow-float">
+              <span className="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-amazon-orange text-on-primary font-headline text-[14px] font-bold">
+                A
+              </span>
+              <span className="font-headline text-[14px] font-semibold text-on-surface">Alibaba</span>
+            </div>
+
+            <div className="hidden lg:flex items-center gap-2.5 absolute bottom-28 left-14 rounded-2xl bg-surface-container-lowest border border-outline-variant px-3.5 py-2 shadow-float">
+              <span className="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-primary text-snap-yellow font-headline text-[14px] font-bold">
+                S
+              </span>
+              <span className="font-headline text-[14px] font-semibold text-on-surface">Shein</span>
+            </div>
+
+            <div className="hidden lg:flex items-center gap-2.5 absolute top-44 right-10 rounded-2xl bg-surface-container-lowest border border-outline-variant px-3.5 py-2 shadow-float">
+              <span className="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-secondary text-on-secondary font-headline text-[14px] font-bold">
+                T
+              </span>
+              <span className="font-headline text-[14px] font-semibold text-on-surface">Temu</span>
+            </div>
+
+            <div className="hidden lg:flex items-center gap-2.5 absolute bottom-44 right-12 rounded-2xl bg-surface-container-lowest border border-outline-variant px-3.5 py-2 shadow-float">
+              <span className="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-success text-on-success font-headline text-[14px] font-bold">
+                S
+              </span>
+              <span className="font-headline text-[14px] font-semibold text-on-surface">Shopify</span>
+            </div>
+          </div>
+
+          {/* Foreground Copy */}
+          <div className="relative z-10 max-w-3xl text-center flex flex-col items-center gap-5 md:gap-6">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-secondary-container text-on-secondary-container px-4 py-1.5 font-label text-[12px] font-semibold">
+              <span
+                className="material-symbols-outlined text-[15px] text-secondary"
+                aria-hidden="true"
+              >
+                verified
+              </span>
+              <span>Mauritanie · Sénégal · Fret Maritime, Routier &amp; Aérien</span>
             </span>
-          </li>
-        </ul>
-      </section>
 
-      {/* ─── Provider configuration ───────────────────────────────────── */}
-      <section className="mt-10">
-        <h2 className="text-xl font-semibold">Provider configuration</h2>
-        <p className="mt-1 text-sm text-gray-600">
-          Read at request time from <code>process.env</code>. Optional providers are inert when
-          absent — the corresponding routes 404 silently and the rest of the app keeps working.
-        </p>
+            <h1 className="font-display text-[32px] leading-[38px] md:text-[48px] md:leading-[54px] font-bold tracking-[-0.02em] text-on-surface text-balance">
+              Le fret ouest-africain à prix affichés, sans appels flous.
+            </h1>
 
-        <h3 className="mt-5 text-sm font-semibold uppercase tracking-wide text-gray-500">
-          Required (app refuses to boot without these)
-        </h3>
-        <ul>
-          {required.map((row) => (
-            <ConfigRow key={row.label} {...row} />
-          ))}
-        </ul>
+            <p className="font-title text-[16px] md:text-[18px] leading-6 text-on-surface-variant max-w-prose">
+              Comparer les transitaires, vérifier et réserver en 3 minutes
+            </p>
 
-        <h3 className="mt-5 text-sm font-semibold uppercase tracking-wide text-gray-500">
-          Recommended (app boots, but breaks at first use)
-        </h3>
-        <ul>
-          {recommended.map((row) => (
-            <ConfigRow key={row.label} {...row} />
-          ))}
-        </ul>
+            <div className="flex flex-col sm:flex-row w-full sm:w-auto items-stretch sm:items-center justify-center gap-3">
+              <Link
+                href="/transitaires"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-snap-yellow text-on-snap-yellow px-7 py-3.5 font-label text-[14px] font-semibold shadow-card hover:bg-snap-soft transition-colors duration-150"
+              >
+                <span>Comparer les transitaires</span>
+                <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+                  arrow_forward
+                </span>
+              </Link>
+              <Link
+                href="/pro"
+                className="inline-flex items-center justify-center rounded-full bg-surface-container-lowest text-primary border border-outline-variant px-7 py-3.5 font-label text-[14px] font-semibold hover:bg-surface-container-low transition-colors duration-150"
+              >
+                Espace transitaire PME
+              </Link>
+            </div>
+          </div>
 
-        <h3 className="mt-5 text-sm font-semibold uppercase tracking-wide text-gray-500">
-          Optional providers
-        </h3>
-        <ul>
-          {optional.map((row) => (
-            <ConfigRow key={row.label} {...row} />
-          ))}
-        </ul>
-      </section>
+          <CorridorSearchBar origins={origins} destinations={destinations} />
+        </section>
 
-      {/* ─── What's shipped ───────────────────────────────────────────── */}
-      <section className="mt-10">
-        <h2 className="text-xl font-semibold">What this starter ships</h2>
-        <ul className="mt-3 list-inside list-disc space-y-1 text-sm">
-          <li>
-            API routes under <code>/api/*</code> — auth, OAuth, admin, payments, uploads, webhooks,
-            5 cron handlers
-          </li>
-          <li>Prisma schema + versioned migrations (Postgres / Neon)</li>
-          <li>Vitest unit test suite covering the protected libs</li>
-          <li>CI pipeline: format / lint / typecheck / test / build / audit</li>
-          <li>
-            Cloud-only by design — bring your own Postgres (Neon free tier), no local containers
-          </li>
-        </ul>
-        <p className="mt-3 text-sm text-gray-600">
-          Full architecture overview in{' '}
-          <code className="rounded bg-gray-100 px-1.5 py-0.5">CLAUDE.md</code>; public surface in{' '}
-          <code className="rounded bg-gray-100 px-1.5 py-0.5">README.md</code>.
-        </p>
-      </section>
+        {/* Live Neon-backed Comparison Preview */}
+        <LandingComparator routes={previewRoutes} />
 
-      <footer className="mt-12 border-t border-gray-200 pt-6 text-xs text-gray-500">
-        Replace this page in{' '}
-        <code className="rounded bg-gray-100 px-1.5 py-0.5">frontend/src/app/page.tsx</code> when
-        you&rsquo;re ready.
-      </footer>
-    </main>
+        {/* Trust Metrics */}
+        <section id="confiance" className="w-full max-w-6xl mx-auto px-4 md:px-6 pb-14">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
+            <article className="rounded-xl bg-surface-container-lowest border border-outline-variant p-6 flex flex-col gap-1.5 h-full shadow-card">
+              <span className="font-mono text-[28px] md:text-[32px] font-semibold text-primary tabular-nums">
+                3 min
+              </span>
+              <span className="font-title text-[16px] font-semibold text-on-surface">
+                Pour comparer &amp; réserver
+              </span>
+              <p className="font-body text-[14px] text-on-surface-variant">
+                Au lieu de plusieurs jours d&apos;appels informels.
+              </p>
+            </article>
+
+            <article className="rounded-xl bg-surface-container-lowest border border-outline-variant p-6 flex flex-col gap-1.5 h-full shadow-card">
+              <span className="font-mono text-[28px] md:text-[32px] font-semibold text-secondary tabular-nums">
+                {forwarderCount}+
+              </span>
+              <span className="font-title text-[16px] font-semibold text-on-surface">
+                Transitaires vérifiés
+              </span>
+              <p className="font-body text-[14px] text-on-surface-variant">
+                Profils contrôlés à Nouakchott et Dakar (base Neon active).
+              </p>
+            </article>
+
+            <article className="rounded-xl bg-surface-container-lowest border border-outline-variant p-6 flex flex-col gap-1.5 h-full shadow-card">
+              <span className="font-mono text-[28px] md:text-[32px] font-semibold text-primary tabular-nums">
+                100 %
+              </span>
+              <span className="font-title text-[16px] font-semibold text-on-surface">
+                Tarifs affichés TTC
+              </span>
+              <p className="font-body text-[14px] text-on-surface-variant">
+                Fret, port et dédouanement détaillés avant contact.
+              </p>
+            </article>
+
+            <article className="rounded-xl bg-surface-container-lowest border border-outline-variant p-6 flex flex-col gap-1.5 h-full shadow-card">
+              <span className="font-mono text-[28px] md:text-[32px] font-semibold text-on-success-container tabular-nums">
+                {shipmentCount} suivis
+              </span>
+              <span className="font-title text-[16px] font-semibold text-on-surface">
+                Suivi simple V1 actif
+              </span>
+              <p className="font-body text-[14px] text-on-surface-variant">
+                Testez avec <Link href="/suivi?code=TZL-2026-0042" className="underline text-primary font-mono">TZL-2026-0042</Link>.
+              </p>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <Footer />
+    </div>
   );
 }

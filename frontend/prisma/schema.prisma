@@ -46,8 +46,17 @@ model User {
   // Multi-tenancy is opt-in per project: by default no resource is org-scoped.
   // Apps that need it (marketplace, B2B SaaS, classifieds) wire owner relations
   // on their domain models.
-  ownedOrganizations Organization[]      @relation("OrgOwner")
+  ownedOrganizations Organization[]       @relation("OrgOwner")
   memberships        OrganizationMember[] @relation("OrgMembership")
+
+  // TranziLink marketplace domain relations
+  forwarderProfile ForwarderProfile?
+  quoteRequests    QuoteRequest[]    @relation("MerchantQuotes")
+  conversations    Conversation[]    @relation("MerchantConversations")
+  sentMessages     Message[]         @relation("SentMessages")
+  reviewsWritten   Review[]          @relation("MerchantReviews")
+  favorites        Favorite[]
+  shipments        Shipment[]        @relation("MerchantShipments")
 
   @@index([email])
   @@index([role])
@@ -331,4 +340,230 @@ model Withdrawal {
   @@index([userId, requestedAt])
   @@index([status, requestedAt])
   @@index([provider, providerPayoutId])
+}
+
+// ───────────────────────────────────────────────────────────────────────
+// TranziLink V1 — Marketplace Freight & Customs Domain Models
+//
+// Amounts are always integers in smallest currency unit (MRU or XOF,
+// no decimals). MVP subscription prices:
+//   BASIC = 500 MRU/mois | PRO = 9 500 MRU/mois | PREMIUM = 10 500 MRU/mois
+// Payment routing:
+//   MRU -> Carte bancaire (CARD_MRU)
+//   XOF -> Moneriz.com (MONERIZ_XOF)
+// ───────────────────────────────────────────────────────────────────────
+
+model ForwarderProfile {
+  id                  String    @id @default(cuid())
+  userId              String    @unique
+  user                User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  slug                String    @unique
+  companyName         String
+  tagline             String?
+  description         String?
+  country             String    @default("MR") // ISO-2: MR, SN, CI, ML, MA, AE, CN
+  city                String
+  address             String?
+  portHub             String?
+  phone               String?
+  whatsapp            String?
+  email               String?
+  logoUrl             String?
+  coverUrl            String?
+  registryNumber      String? // RC / NINEA
+  customsLicense      String?
+  plan                String    @default("BASIC") // BASIC | PRO | PREMIUM
+  status              String    @default("PENDING") // PENDING | APPROVED | REJECTED | SUSPENDED
+  verifiedAt          DateTime?
+  rejectionReason     String?
+  responseTimeMinutes Int       @default(60)
+  ratingAvg           Float     @default(0)
+  ratingCount         Int       @default(0)
+  viewsCount          Int       @default(0)
+  featured            Boolean   @default(false)
+  servicesIncluded    String[]  @default([])
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+
+  routes        ForwarderRoute[]
+  subscriptions Subscription[]
+  quoteRequests QuoteRequest[]
+  conversations Conversation[]
+  reviews       Review[]
+  favorites     Favorite[]
+  shipments     Shipment[]
+
+  @@index([status, featured])
+  @@index([country, city])
+  @@index([plan])
+}
+
+model ForwarderRoute {
+  id                 String           @id @default(cuid())
+  forwarderId        String
+  forwarder          ForwarderProfile @relation(fields: [forwarderId], references: [id], onDelete: Cascade)
+  originCountry      String
+  originCity         String
+  destinationCountry String
+  destinationCity    String
+  mode               String // MARITIME_LCL | MARITIME_FCL | ROAD | AIR
+  priceAmount        Int              @default(0) // 0 when BASIC (contact for quote)
+  priceUnit          String           @default("CBM") // CBM | KG | CONTAINER_20 | CONTAINER_40
+  currency           String           @default("MRU") // MRU | XOF
+  minPriceAmount     Int?
+  transitDaysMin     Int              @default(3)
+  transitDaysMax     Int              @default(7)
+  customsIncluded    Boolean          @default(false)
+  departureSchedule  String?
+  badge              String? // ACTIF | EXPRESS | PLACES_LIMITEES
+  isActive           Boolean          @default(true)
+  createdAt          DateTime         @default(now())
+  updatedAt          DateTime         @updatedAt
+
+  quoteRequests QuoteRequest[]
+
+  @@index([originCity, destinationCity, mode])
+  @@index([forwarderId, isActive])
+}
+
+model Subscription {
+  id                 String           @id @default(cuid())
+  forwarderId        String
+  forwarder          ForwarderProfile @relation(fields: [forwarderId], references: [id], onDelete: Cascade)
+  plan               String // BASIC | PRO | PREMIUM
+  amount             Int // integer MRU or XOF
+  currency           String           @default("MRU") // MRU | XOF
+  paymentProvider    String           @default("CARD_MRU") // CARD_MRU | MONERIZ_XOF | MANUAL
+  status             String           @default("PENDING") // PENDING | ACTIVE | GRACE | EXPIRED | CANCELLED
+  currentPeriodStart DateTime?
+  currentPeriodEnd   DateTime?
+  graceEndsAt        DateTime?
+  orderId            String?
+  createdAt          DateTime         @default(now())
+  updatedAt          DateTime         @updatedAt
+
+  @@index([forwarderId, status])
+  @@index([currentPeriodEnd])
+}
+
+model QuoteRequest {
+  id              String           @id @default(cuid())
+  merchantId      String
+  merchant        User             @relation("MerchantQuotes", fields: [merchantId], references: [id], onDelete: Cascade)
+  forwarderId     String
+  forwarder       ForwarderProfile @relation(fields: [forwarderId], references: [id], onDelete: Cascade)
+  routeId         String?
+  route           ForwarderRoute?  @relation(fields: [routeId], references: [id], onDelete: SetNull)
+  originCity      String
+  destinationCity String
+  mode            String // MARITIME_LCL | MARITIME_FCL | ROAD | AIR
+  cargoType       String
+  weightKg        Int?
+  volumeCbm       Float?
+  desiredDelay    String?
+  notes           String?
+  status          String           @default("SENT") // SENT | VIEWED | QUOTED | ACCEPTED | DECLINED | ARCHIVED
+  quotedAmount    Int?
+  quotedCurrency  String           @default("MRU")
+  quotedDays      Int?
+  quotedNotes     String?
+  quotedAt        DateTime?
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+
+  @@index([merchantId, createdAt])
+  @@index([forwarderId, status])
+}
+
+model Conversation {
+  id             String           @id @default(cuid())
+  merchantId     String
+  merchant       User             @relation("MerchantConversations", fields: [merchantId], references: [id], onDelete: Cascade)
+  forwarderId    String
+  forwarder      ForwarderProfile @relation(fields: [forwarderId], references: [id], onDelete: Cascade)
+  quoteRequestId String?
+  lastMessageAt  DateTime         @default(now())
+  createdAt      DateTime         @default(now())
+
+  messages Message[]
+
+  @@unique([merchantId, forwarderId])
+  @@index([lastMessageAt])
+}
+
+model Message {
+  id             String       @id @default(cuid())
+  conversationId String
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  senderId       String
+  sender         User         @relation("SentMessages", fields: [senderId], references: [id], onDelete: Cascade)
+  body           String
+  attachmentUrl  String?
+  readAt         DateTime?
+  createdAt      DateTime     @default(now())
+
+  @@index([conversationId, createdAt])
+}
+
+model Review {
+  id          String           @id @default(cuid())
+  forwarderId String
+  forwarder   ForwarderProfile @relation(fields: [forwarderId], references: [id], onDelete: Cascade)
+  merchantId  String
+  merchant    User             @relation("MerchantReviews", fields: [merchantId], references: [id], onDelete: Cascade)
+  rating      Int // 1..5
+  comment     String
+  isVisible   Boolean          @default(true)
+  createdAt   DateTime         @default(now())
+
+  @@index([forwarderId, createdAt])
+}
+
+model Favorite {
+  id          String           @id @default(cuid())
+  userId      String
+  user        User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  forwarderId String
+  forwarder   ForwarderProfile @relation(fields: [forwarderId], references: [id], onDelete: Cascade)
+  createdAt   DateTime         @default(now())
+
+  @@unique([userId, forwarderId])
+  @@index([userId])
+}
+
+// Version simple V1 du suivi d'expéditions (mise à jour manuelle par le transitaire)
+model Shipment {
+  id               String           @id @default(cuid())
+  trackingCode     String           @unique
+  merchantId       String
+  merchant         User             @relation("MerchantShipments", fields: [merchantId], references: [id], onDelete: Cascade)
+  forwarderId      String
+  forwarder        ForwarderProfile @relation(fields: [forwarderId], references: [id], onDelete: Cascade)
+  quoteRequestId   String?
+  originCity       String
+  destinationCity  String
+  mode             String // MARITIME_LCL | MARITIME_FCL | ROAD | AIR
+  cargoSummary     String
+  currentStatus    String           @default("REGISTERED") // REGISTERED | IN_TRANSIT | CUSTOMS | ARRIVED | DELIVERED
+  estimatedArrival DateTime?
+  createdAt        DateTime         @default(now())
+  updatedAt        DateTime         @updatedAt
+
+  events ShipmentEvent[]
+
+  @@index([merchantId, createdAt])
+  @@index([forwarderId, currentStatus])
+}
+
+model ShipmentEvent {
+  id         String   @id @default(cuid())
+  shipmentId String
+  shipment   Shipment @relation(fields: [shipmentId], references: [id], onDelete: Cascade)
+  status     String // REGISTERED | IN_TRANSIT | CUSTOMS | ARRIVED | DELIVERED
+  location   String
+  note       String
+  occurredAt DateTime @default(now())
+  createdAt  DateTime @default(now())
+
+  @@index([shipmentId, occurredAt])
 }

@@ -298,7 +298,7 @@ Suivi des abonnements actifs, paiements reçus, impayés et renouvellements. Acc
 ### Moyens de paiement
 > **Décision MVP validée (mise à jour produit) :**
 - **Mauritanie (MRU) :** **carte bancaire uniquement** pour le lancement (Mobile Money MRU / KitPay reporté).
-- **Zone UEMOA / franc CFA (XOF) :** **Moneroo** *(à confirmer si bien Moneroo et non Moneris)* — Wave, Orange Money, Free Money (Sénégal, Côte d'Ivoire, Mali, Bénin).
+- **Zone UEMOA / franc CFA (XOF) :** **Moneriz (`moneriz.com`)** — Mobile Money + carte bancaire en FCFA (API + webhooks signés + checkout).
 - Renouvellement **manuel** (rappels J-5, J-2, J0 + période de grâce de 3 jours).
 
 ### Projections revenus V1 (6 mois)
@@ -318,7 +318,7 @@ Suivi des abonnements actifs, paiements reçus, impayés et renouvellements. Acc
 
 ## 8. Ce qui est HORS SCOPE V1
 
-- Suivi en temps réel des expéditions (API transporteur) — V2
+- **Suivi automatique par API transporteur** (note : une **version simple V1** avec code de suivi `TZL-...` et étapes mises à jour manuellement par le transitaire est **incluse en V1**)
 - Paiement de la prestation de transit sur la plateforme (commission) — V2
 - Application iOS (App Store Apple) — V2
 - Comparateur automatique de prix multi-transitaires normalisé — V2

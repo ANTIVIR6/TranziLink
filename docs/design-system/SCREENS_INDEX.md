@@ -31,14 +31,11 @@ Chaque dossier contient :
 | 18 | `tranzilink_pro_abonnement_paiement_mobile` | Mobile | Pages 9, 10, 16 — Paiement (responsive) | `/pro/abonnement` | ✅ Prix MVP validés : 500 / 9 500 / 10 500 MRU |
 | 19 | `tranzilink_admin_gestion_des_utilisateurs_web` | Web | Pages 17, 18, 19, 20 — Back-office admin | `/admin` | À construire (connecté à `/api/admin/*`) |
 | 20 | `tranzilink_admin_gestion_des_utilisateurs_mobile` | Mobile | Pages 17-20 — Admin (responsive) | `/admin` | À construire |
-| 21 | `tranzilink_d_tail_exp_dition_douane` | Web | Hors scope V1 (suivi expédition) | `/suivi/[id]` | ⚠️ **À valider** : V1 manuel ou V2 ? |
-| 22 | `tranzilink_suivi_mobile` | Mobile | Hors scope V1 (suivi mobile) | `/suivi/[id]` | ⚠️ **À valider** : V1 manuel ou V2 ? |
+| 21 | `tranzilink_d_tail_exp_dition_douane` | Web | Suivi simple V1 (manuel) | `/suivi` | ✅ Validé en V1 simple |
+| 22 | `tranzilink_suivi_mobile` | Mobile | Suivi simple V1 (responsive) | `/suivi` | ✅ Validé en V1 simple |
 
-## Points d'arbitrage PRD ↔ Stitch
+## Points d'arbitrage PRD ↔ Stitch (tous validés)
 
-1. **Tarifs & plans transitaires :**
-   - PRD : 3 plans payants — **Basique 500 MRU**, **Pro 1 200 MRU**, **Premium 2 500 MRU** (+ prix barrés).
-   - Stitch : 2 plans — **Gratuit 0 MRU** et **Premium Pro 11 900 MRU/mois**.
-2. **Suivi des expéditions & douane :**
-   - PRD section 8 : classé **Hors scope V1** (prévu V2).
-   - Stitch : inclut 2 écrans dédiés (`tranzilink_d_tail_exp_dition_douane` et `tranzilink_suivi_mobile`).
+1. **Tarifs & plans transitaires :** **Basique 500 MRU**, **Pro 9 500 MRU**, **Premium 10 500 MRU** / mois.
+2. **Paiements MVP :** **Carte bancaire** pour la Mauritanie (MRU) ; **Moneriz (`moneriz.com`)** pour la zone FCFA (XOF).
+3. **Suivi des expéditions & douane :** **version simple incluse en V1** (mise à jour manuelle des étapes par le transitaire, code `TZL-...`).
