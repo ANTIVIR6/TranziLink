@@ -1,19 +1,28 @@
 'use client';
 
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { useState } from 'react';
+import { useAuth } from '@/contexts/AuthContext';
 
 const NAV_LINKS = [
-  { href: '/#corridors', label: 'Corridors', match: null },
   { href: '/transitaires', label: 'Comparateur', match: '/transitaires' },
   { href: '/suivi', label: 'Suivi colis', match: '/suivi' },
-  { href: '/#confiance', label: 'Fiabilité', match: null },
+  { href: '/messages', label: 'Messages', match: '/messages' },
+  { href: '/pro', label: 'Espace Pro', match: '/pro' },
 ] as const;
 
 export function Navbar() {
   const pathname = usePathname();
+  const router = useRouter();
+  const { user, logout, loggingOut } = useAuth();
   const [menuOpen, setMenuOpen] = useState(false);
+
+  async function handleLogout() {
+    await logout();
+    setMenuOpen(false);
+    router.push('/');
+  }
 
   return (
     <header className="w-full max-w-7xl mx-auto px-4 md:px-6 pt-4 md:pt-6 relative z-30">
@@ -34,7 +43,7 @@ export function Navbar() {
 
         <div className="hidden md:flex items-center gap-7">
           {NAV_LINKS.map((link) => {
-            const active = link.match ? pathname.startsWith(link.match) : false;
+            const active = pathname.startsWith(link.match);
             return (
               <Link
                 key={link.href}
@@ -50,17 +59,36 @@ export function Navbar() {
         </div>
 
         <div className="flex items-center gap-2 shrink-0">
+          {user ? (
+            <>
+              <Link
+                href="/admin"
+                className="hidden lg:inline-flex items-center justify-center rounded-full border border-outline px-3.5 py-2 font-label text-[13px] font-semibold text-on-primary hover:bg-on-surface-variant transition-colors"
+              >
+                Admin
+              </Link>
+              <button
+                type="button"
+                onClick={() => void handleLogout()}
+                disabled={loggingOut}
+                className="hidden sm:inline-flex items-center justify-center rounded-full border border-outline px-4 py-2 font-label text-[13px] font-semibold text-on-primary hover:bg-on-surface-variant transition-colors cursor-pointer"
+              >
+                Déconnexion
+              </button>
+            </>
+          ) : (
+            <Link
+              href="/connexion"
+              className="hidden sm:inline-flex items-center justify-center rounded-full border border-outline px-4 py-2 font-label text-[14px] font-semibold text-on-primary hover:bg-on-surface-variant transition-colors duration-150"
+            >
+              Connexion
+            </Link>
+          )}
           <Link
-            href="/transitaires"
-            className="hidden sm:inline-flex items-center justify-center rounded-full border border-outline px-4 py-2 font-label text-[14px] font-semibold text-on-primary hover:bg-on-surface-variant transition-colors duration-150"
-          >
-            Voir les offres
-          </Link>
-          <Link
-            href="/pro"
+            href="/devis/nouveau"
             className="inline-flex items-center justify-center rounded-full bg-snap-yellow text-on-snap-yellow px-4 md:px-5 py-2 font-label text-[13px] md:text-[14px] font-semibold hover:bg-snap-soft transition-colors duration-150"
           >
-            Publier un tarif
+            Nouveau devis
           </Link>
           <button
             type="button"
@@ -88,6 +116,23 @@ export function Navbar() {
               {link.label}
             </Link>
           ))}
+          {user ? (
+            <button
+              type="button"
+              onClick={() => void handleLogout()}
+              className="rounded-lg px-4 py-3 text-left font-label text-[14px] font-semibold text-snap-yellow hover:bg-on-surface-variant"
+            >
+              Déconnexion ({user.email})
+            </button>
+          ) : (
+            <Link
+              href="/connexion"
+              onClick={() => setMenuOpen(false)}
+              className="rounded-lg px-4 py-3 font-label text-[14px] font-semibold text-snap-yellow hover:bg-on-surface-variant"
+            >
+              Connexion / Inscription
+            </Link>
+          )}
         </div>
       ) : null}
     </header>
