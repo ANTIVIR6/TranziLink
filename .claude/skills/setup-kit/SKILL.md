@@ -1,6 +1,6 @@
 ---
 name: setup-kit
-description: Use when the user wants to bootstrap their dev environment for this Next.js starter from zero. Triggers — "/setup-kit", "je viens d'installer Claude Code", "je débute", "qu'est-ce que je dois installer", "setup my environment", "I just cloned the repo, what now?", "help me start", "I'm a beginner". The kit is cloud-only — there is no Docker, no local Postgres, no MinIO, no Mailpit. **Neon is the default Postgres provider** — the kit is tuned for its serverless behavior (webhook handler outbox avoids the 2s tx ceiling, `/forgot-password` timing-floor calibrated for Neon-pooler latency, `.env.example` tripwire locks the format). Alternatives (Supabase / Railway / Render / RDS) work but require user-side tuning — don't suggest them unless the user explicitly asks. Every user plugs the Neon connection strings into frontend/.env.local, then runs `pnpm dev`. The skill audits Claude Code (CLI or VS Code/Cursor/Windsurf/Antigravity extension) / Git / Node / pnpm / gh CLI / 2 plugins to install (superpowers, context-mode — `ui-ux-pro-max` is bundled in the repo) / env vars, blocks ZIP-download cases (no .git dir), auto-installs what is automatable via Bash (pnpm via Corepack, secret generation), and surfaces UI-clickable + slash-command paths for the plugins. Banani is OPTIONAL (skill asks oui/non/plus tard in Phase 5). GSD is NOT in prereqs — surfaced as level-up after the first feature, not by default. No Vercel CLI required — deploys happen via GitHub push. Beginner-friendly — assumes zero prior knowledge, explains each step, stops at every human gate with clear instructions. The pitch is **vibe coding**: clone, plug Neon, talk to Claude, ship.
+description: Use when the user wants to bootstrap their dev environment for this Next.js starter from zero. Triggers — "/setup-kit", "je viens d'installer Claude Code", "je débute", "qu'est-ce que je dois installer", "setup my environment", "I just cloned the repo, what now?", "help me start", "I'm a beginner". The kit is cloud-only — there is no Docker, no local Postgres, no MinIO, no Mailpit. **Neon is the default Postgres provider** — the kit is tuned for its serverless behavior (webhook handler outbox avoids the 2s tx ceiling, `/forgot-password` timing-floor calibrated for Neon-pooler latency, `.env.example` tripwire locks the format). Alternatives (Supabase / Railway / Render / RDS) work but require user-side tuning — don't suggest them unless the user explicitly asks. Every user plugs the Neon connection strings into frontend/.env.local, then runs `pnpm dev`. The skill audits Claude Code (CLI or VS Code/Cursor/Windsurf/Antigravity extension) / Git / Node / pnpm / gh CLI / 2 plugins to install (superpowers, context-mode — `ui-ux-pro-max` is bundled in the repo) / env vars, blocks ZIP-download cases (no .git dir), auto-installs what is automatable via Bash (pnpm via Corepack or npm, secret generation), and surfaces UI-clickable + slash-command paths for the plugins. Stitch is OPTIONAL (skill asks oui/non/plus tard in Phase 5). GSD is NOT in prereqs — surfaced as level-up after the first feature, not by default. No Vercel CLI required — deploys happen via GitHub push. Beginner-friendly — assumes zero prior knowledge, explains each step, stops at every human gate with clear instructions. The pitch is **vibe coding**: clone, plug Neon, talk to Claude, ship.
 ---
 
 # Skill — setup-kit
@@ -11,9 +11,9 @@ Take a brand-new user from **« Claude Code just installed, repo just cloned »*
 
 The kit is **cloud-only by design**. No Docker. No local Postgres. No MinIO. No Mailpit. The only mandatory dependency is a Postgres database — **Neon is the default provider** and the kit is **tuned for Neon's serverless behavior**: the webhook handler offloads side-effects to the outbox to fit Neon's 2s transaction ceiling, `/forgot-password` calibrates its timing-attack floor at 350ms based on Neon-pooler latency, and the `env-shape.test.ts` tripwire locks `.env.example` to the Neon `-pooler` hostname format. Alternatives (Supabase / Railway / Render / RDS / self-hosted) work — the SQL is standard — but **require user-side tuning** (timing floor, connection params); only propose them if the user explicitly insists. The 5 optional providers (Resend / Cloudinary / Bictorys / Google OAuth / Sentry / Upstash) are env-gated and inert when absent.
 
-This skill exists because [WORKFLOW.md](../../../WORKFLOW.md) lists ~8 pre-requisites (Claude Code itself, Node, pnpm, gh CLI, 4 Claude Code skills, Neon account, Banani account, .mcp.json edit, .env.local creation, secret generation) and a beginner cannot reliably execute that list without guidance. Deploys go through GitHub push (Vercel imports the repo), so no Vercel CLI install is required locally.
+This skill exists because [WORKFLOW.md](../../../WORKFLOW.md) lists ~8 pre-requisites (Claude Code itself, Node, pnpm, gh CLI, 4 Claude Code skills, Neon account, Stitch account/MCP, .mcp.json edit, .env.local creation, secret generation) and a beginner cannot reliably execute that list without guidance. Deploys go through GitHub push (Vercel imports the repo), so no Vercel CLI install is required locally.
 
-> **Not a magic button.** Several steps require human action (creating Neon + Banani accounts, copying API keys, pasting `/plugin` commands) — the AI cannot do them. The skill makes these gates **explicit, sequential, and unmissable**, instead of letting a beginner discover them via cryptic build errors.
+> **Not a magic button.** Several steps require human action (creating Neon + Stitch accounts, copying API keys, pasting `/plugin` commands) — the AI cannot do them. The skill makes these gates **explicit, sequential, and unmissable**, instead of letting a beginner discover them via cryptic build errors.
 
 ## When to invoke
 
@@ -50,7 +50,7 @@ Run these probes via Bash **in parallel** and build a table.
 | Repo env file | `(test -f frontend/.env.local && echo EXISTS_LOCAL) \|\| (test -f frontend/.env && echo EXISTS_ENV) \|\| echo MISSING` | EXISTS_LOCAL preferred, EXISTS_ENV also accepted (Next.js + Prisma read either; `.env.local` is the convention but `.env` works too) |
 | Repo `node_modules` | `test -d frontend/node_modules && echo EXISTS \|\| echo MISSING` | EXISTS |
 | MCP config | `test -f .mcp.json && echo EXISTS \|\| echo MISSING` | EXISTS |
-| Banani MCP configured (optional) | `node -e 'try{const j=require("./.mcp.json");console.log(Object.keys(j.mcpServers\|\|{}).length?"CONFIGURED":"EMPTY")}catch(e){console.log("MISSING")}'` | EMPTY by default (Banani optional — user opts in in Phase 5). CONFIGURED only if Phase 5 already ran. |
+| Stitch MCP configured (optional) | `node -e 'try{const j=require("./.mcp.json");console.log(Object.keys(j.mcpServers\|\|{}).length?"CONFIGURED":"EMPTY")}catch(e){console.log("MISSING")}'` | EMPTY by default (Stitch optional — user opts in in Phase 5). CONFIGURED only if Phase 5 already ran. |
 | `DATABASE_URL` set | `cat frontend/.env.local frontend/.env 2>/dev/null \| grep -Eq '^DATABASE_URL="?postgresql://' && echo SET \|\| echo UNSET` | SET (Neon `-pooler` URL by default — see Phase 3; the kit is tuned for Neon, alternatives are accepted but only when the user explicitly insists). The `cat \| grep` pattern tolerates either file being absent (grep alone returns exit 2 on missing-file → false UNSET). Regex accepts both quoted `DATABASE_URL="postgresql://…"` (`.env.example` style) and unquoted. |
 
 For Claude Code skills, check the system-reminder context loaded at session start — these 3 skill names must appear in the active skills list:
@@ -80,11 +80,11 @@ REPO
   ❌ frontend/.env.local manquant
   ❌ frontend/node_modules manquant
   ❌ DATABASE_URL pas défini (Postgres requis)
-  ℹ️  Banani MCP (optionnel — Phase 5)
+  ℹ️  Stitch MCP (optionnel — Phase 5)
 
 COMPTES (action humaine requise)
   🙋 Postgres (Neon recommandé)   🙋 GitHub
-  ℹ️  Banani (optionnel)
+  ℹ️  Stitch (optionnel)
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 ```
 
@@ -180,28 +180,25 @@ Séquentiel (chaque étape dépend de la précédente) :
 
 Stop si une étape échoue. Lis l'erreur, explique en français simple, propose un fix.
 
-### Phase 5 — Banani MCP (optionnel — design import)
+### Phase 5 — Stitch MCP (optionnel — design import)
 
-**Demande explicitement à l'user :** *« Tu as un design Banani ? oui / non / plus tard »*
+**Demande explicitement à l'user :** *« Tu as un design Stitch ? oui / non / plus tard »*
 
-- **non / plus tard** → Skip immédiatement. Dis-lui : *« Pas de souci. Tu pourras décrire ce que tu veux à Claude en français à la prochaine étape, et il construira l'UI à partir de ta description. Ouvre Banani plus tard si tu veux un design plus polish. »* Passe à Phase 6.
+- **non / plus tard** → Skip immédiatement. Dis-lui : *« Pas de souci. Tu pourras décrire ce que tu veux en français à la prochaine étape, et l'IA construira l'UI à partir de ta description. Ouvre Google Stitch plus tard si tu veux importer un design system complet. »* Passe à Phase 6.
 - **oui** → continue ci-dessous :
-  - URL : https://banani.co — **inscription gratuite, aucune clé payante.**
-  - Banani expose son MCP. Demande : *« Banani t'a donné quoi exactement ? Colle-le ici (commande, URL, ou bloc JSON). »*
-  - **Détecte le format collé** :
-    - **Cas A — commande `claude mcp add ...`** (le format Banani le plus courant aujourd'hui ; user-scope). Exemple : `claude mcp add --transport http banani https://app.banani.co/api/mcp/mcp --header "Authorization: Bearer bnni_XXX"`.
-      → **NE LANCE PAS la commande toi-même.** Le token est sensible et la commande écrit dans `~/.claude.json` (config user-level, hors scope du projet). Dis à l'user :
-      > *« Cette commande écrit dans ta config Claude Code user-level (`~/.claude.json`), pas dans le repo — ton token reste local à ta machine, jamais committé. Lance-la **toi-même** dans un terminal (le terminal intégré de VS Code marche très bien — `` Ctrl+` ``) :*
-      >
+  - URL : https://stitch.withgoogle.com — **crée ou ouvre ton projet Stitch.**
+  - **Option recommandée dans Antigravity** : installer le plugin officiel **Stitch Design** (`antigravity-plugins-official/plugin/stitch`) depuis le Marketplace, puis autoriser la session.
+  - **Option MCP manuel (Claude Code / Antigravity `mcp_config.json`)** :
+    - **Cas A — commande `claude mcp add` avec proxy `@_davideast/stitch-mcp`** (user-scope) :
+      > *« Lance cette commande toi-même dans un terminal (ton identifiant projet ou clé API reste local, jamais committé) :*
       > ```bash
-      > <colle ici la commande complète que l'user t'a donnée>
+      > claude mcp add -e GOOGLE_CLOUD_PROJECT=TON_PROJECT_ID -s user stitch -- npx -y @_davideast/stitch-mcp proxy
       > ```
-      >
-      > *Tu verras « Added MCP server 'banani' ». Vérifie avec `claude mcp list`. Confirme-moi quand c'est fait. »*
-    - **Cas B — bloc JSON ou URL HTTP/SSE pure** (project-scope). Exemples : `{ "banani": { "url": "https://..." } }` ou juste `https://app.banani.co/api/mcp/mcp`.
-      → L'IA met à jour `.mcp.json` à la racine du repo. Si juste une URL : `{ "banani": { "url": "<url>" } }`. Si bloc complet : reproduire tel quel. **Important** : ne mets PAS un Bearer token en clair dans `.mcp.json` — il serait committé. Si l'user veut un token, route-le vers le Cas A (commande `claude mcp add`, user-scope).
-    - **En cas de doute** : demande confirmation avant d'écrire/exécuter.
-  - Puis (dans les 2 cas) : *« **Redémarre Claude Code** pour que le MCP soit chargé (extension VS Code / Cursor / Windsurf / Antigravity : `Cmd+Shift+P` → `Developer: Reload Window` ; CLI : `Ctrl+C` puis relance `claude`). Au prochain chat, sélectionne tes écrans dans Banani et dis "reproduis ces écrans-là" — le skill `banani-design-implementation` prendra le relais (pixel-perfect 1:1). »*
+      > *Vérifie avec `claude mcp list`. Confirme-moi quand c'est fait. »*
+    - **Cas B — endpoint HTTP direct avec clé API Stitch** (`https://stitch.googleapis.com/mcp` + header `X-Goog-Api-Key`).
+      → **Ne mets jamais la clé API en clair dans `.mcp.json`** (ce fichier est committé sur GitHub). Garde la clé dans ta configuration user-level ou dans `STITCH_API_KEY` dans `frontend/.env.local`.
+    - **Cas C — export local** : si tu as exporté un dossier Stitch (`code.html` + `screen.png` + design tokens), place-le dans `docs/design-system/`.
+  - Puis : *« **Redémarre ton éditeur / agent** pour charger le MCP. Au prochain message, indique tes écrans Stitch (ou partage ton design system / PRD) et dis "reproduis ces écrans-là" — le skill `stitch-design-implementation` prendra le relais (pixel-perfect 1:1). »*
 
 > **Pourquoi l'IA ne lance pas `claude mcp add` directement** : (1) le token Bearer transiterait dans le contexte LLM ; (2) la commande écrit dans `~/.claude.json` (user-level), hors scope du projet ; (3) le scope user est en fait souhaitable — une fois enregistré, le MCP marche pour TOUS tes projets Claude Code sans avoir à recommencer.
 
@@ -242,7 +239,7 @@ Si tout vert : 🎉 imprime un récap félicitations + le hand-off vibe coding :
 
 > *« Tout est prêt. Maintenant, dis-moi simplement ce que tu veux construire — en français, en langage naturel. Exemple : "je veux une page d'accueil avec un bouton créer un compte, un dashboard utilisateur, et une page de paiement." Les 40 routes API sont déjà câblées. Je m'occupe du code. »*
 >
-> *Si tu as connecté Banani en Phase 5 : sélectionne tes écrans et dis "reproduis ces écrans-là" — le skill `banani-design-implementation` prendra le relais.*
+> *Si tu as connecté Stitch en Phase 5 : indique tes écrans / ton design system et dis "reproduis ces écrans-là" — le skill `stitch-design-implementation` prendra le relais.*
 >
 > *Pour déployer plus tard sur Vercel : dis-moi "déploie sur Vercel" quand tu es prêt. Voir [WORKFLOW.md](../../../WORKFLOW.md) — la section « Pour aller plus loin » y mentionne aussi GSD comme level-up optionnel quand le projet devient gros.*
 
@@ -274,6 +271,6 @@ Si quelque chose rouge : stop, colle l'output qui échoue, explique en français
 ## Notes pour les forks
 
 Ce skill est bundlé dans le starter mais peut diverger par fork :
-- Si ton fork retire Bictorys / Banani / etc. via [PRUNING.md](../../../PRUNING.md), mets à jour la Phase 6 pour ne plus proposer ces options.
+- Si ton fork retire Bictorys / Stitch / etc. via [PRUNING.md](../../../PRUNING.md), mets à jour la Phase 6 pour ne plus proposer ces options.
 - Si ton fork ajoute un provider (Stripe, Paystack, etc.), ajoute-le en Phase 6.
 - Le manifeste machine-lisible vit dans [.planning/features.json](../../../.planning/features.json) — un futur enhancement de cette skill pourrait dériver Phase 6 automatiquement de ce JSON.

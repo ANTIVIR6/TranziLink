@@ -48,7 +48,7 @@ Comptage réel des lignes (vérifié via Prisma en lecture seule) :
 - **Starter (43) :** auth, admin, cron, notifications, orders, withdrawals, upload, webhooks Bictorys, health, readyz.
 
 ### Skills présents dans `.claude/skills/`
-- `banani-design-implementation` (lu et respecté)
+- `stitch-design-implementation` (renommé et adapté depuis `banani-design-implementation`)
 - `izisaas-payments-handler` (couvre Stripe, Moneroo, Bictorys, PayTech — **aucun adaptateur `moneriz.com` existant**)
 - `setup-kit`
 - `ui-ux-pro-max`

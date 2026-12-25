@@ -134,7 +134,7 @@ The port from `amadou-template` (Express monorepo predecessor) to a single Next.
 ### Post-v1 simplification waves
 
 Two simplification waves landed after v1 to align the kit with the "vibe coding" pitch:
-- **GSD / Banani made optional** — removed as setup-kit prereqs; the kit ships ready for "describe to Claude" out of the box. GSD surfaced only as a level-up after the first feature; Banani gated behind an `oui / non / plus tard` question in setup-kit Phase 5.
+- **GSD / Stitch made optional** — removed as setup-kit prereqs; the kit ships ready for "describe to Claude" out of the box. GSD surfaced only as a level-up after the first feature; Stitch gated behind an `oui / non / plus tard` question in setup-kit Phase 5.
 - **Cloudflare R2 → Cloudinary** — storage layer swapped; `/api/files/[...key]` owner-gated proxy deleted (Cloudinary URLs are direct). `frontend/.env.example` Storage section updated; `FileUpload.key` column kept as-is (semantically now a Cloudinary `public_id`, no migration needed).
 
 Audit trail of these waves lives in `.planning/archive/` (SIMPLIFY-AUDIT, POST-SIMPLIFY-AUDIT, SIMULATION-AUDIT, AUDIT-2026-05-15).

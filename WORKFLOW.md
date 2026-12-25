@@ -1,6 +1,6 @@
 # Workflow — du clone au SaaS livré
 
-> **🤖 IA qui lit ceci pour un débutant** : lis ce fichier + [CLAUDE.md](CLAUDE.md), puis demande au débutant où il en est (a-t-il fait `/setup-kit` ? a-t-il une idée écrite ? a-t-il un design Banani ?) et guide-le. Ne fais rien sans validation explicite.
+> **🤖 IA qui lit ceci pour un débutant** : lis ce fichier + [CLAUDE.md](CLAUDE.md), puis demande au débutant où il en est (a-t-il fait `/setup-kit` ? a-t-il une idée écrite ? a-t-il un design Stitch ?) et guide-le. Ne fais rien sans validation explicite.
 
 > **👤 Débutant** : ouvre le repo dans Claude Code, tape **`/setup-kit`**, puis décris ce que tu veux. C'est tout.
 
@@ -24,7 +24,7 @@ Dans Claude Code, dis simplement ce que tu construis :
 
 Claude code à partir de ta description. Les 40 routes API du starter (auth, paiements, admin, webhooks, cron, uploads) sont déjà câblées — tu n'as qu'à parler de **ton produit**, pas du plumbing.
 
-**Si tu as un design Banani** : sélectionne tes écrans dans Banani, dis *« reproduis ces écrans-là »* et active le skill [`banani-design-implementation`](.claude/skills/banani-design-implementation/SKILL.md) (déjà bundlé) — il lit ta sélection MCP et reproduit pixel-perfect.
+**Si tu as un design Stitch** : connecte Stitch via MCP (ou le plugin Stitch Design), indique tes écrans / ton design system et dis *« reproduis ces écrans-là »* pour activer le skill [`stitch-design-implementation`](.claude/skills/stitch-design-implementation/SKILL.md) (déjà bundlé) — il lit tes specs Stitch et reproduit pixel-perfect.
 
 **Si tu n'as pas de design** : Claude propose une UI Tailwind/shadcn-style à partir de ta description. Tu itères jusqu'à ce que ça te plaise.
 
