@@ -157,3 +157,13 @@ Audit trail of these waves lives in `.planning/archive/` (SIMPLIFY-AUDIT, POST-S
 8. Admin mutations call `logAdminAction(prisma, {...})`.
 9. Cookies stay `httpOnly` + `Secure` (prod) + `SameSite=Lax`.
 10. Cron handlers verify `Bearer ${CRON_SECRET}` to prevent unauthenticated invocation.
+
+---
+
+## TranziLink fork status (2026-12-24)
+
+- **Recovery Audit :** [TRAZILINK_RECOVERY_AUDIT.md](TRAZILINK_RECOVERY_AUDIT.md)
+- **GP / Groupage Addendum :** [TRAZILINK_GP_GROUPAGE_ADDENDUM.md](TRAZILINK_GP_GROUPAGE_ADDENDUM.md)
+- **Landing officielle intégrée (desktop + mobile) :** `docs/design-system/landing-officielle/` → `frontend/src/app/page.tsx` + `frontend/public/images/landing-hero.png` + `frontend/public/logos/*.svg`
+- **Neon migrations appliquées :** `0_init` → `5_tranzilink_domain` (6 migrations, aucune donnée modifiée pendant la reprise).
+- **En attente de validation fondateur :** migration vers le schéma Transitaire + GP et arbitrage des abonnements (`FREE / PRO / ENTREPRISE + essai 14j` vs `BASIC / PRO / PREMIUM`).

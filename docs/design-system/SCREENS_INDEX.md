@@ -11,8 +11,8 @@ Chaque dossier contient :
 
 | # | Dossier Stitch | Format | Page PRD | Route Next.js cible | Statut / Note |
 |---|---|---|---|---|---|
-| 1 | `tranzilink_official_dynamic_landing` | Web | Page 1 — Landing publique | `/` | À construire |
-| 2 | `tranzilink_mobile_official_dynamic_landing` | Mobile | Page 1 — Landing (responsive) | `/` | À construire (responsive) |
+| 1 | `landing-officielle/tranzilink_official_dynamic_landing` | Web | Page 1 — Landing officielle (remplacée) | `/` | ✅ Version officielle intégrée (photo + 6 logos SVG) |
+| 2 | `landing-officielle/tranzilink_mobile_official_dynamic_landing` | Mobile | Page 1 — Landing officielle (responsive) | `/` | ✅ Version officielle intégrée (desktop + mobile) |
 | 3 | `tranzilink_comparateur_de_transitaires` | Web | Page 2 — Recherche & listing | `/transitaires` | À construire |
 | 4 | `tranzilink_comparateur_mobile` | Mobile | Page 2 — Recherche (responsive) | `/transitaires` | À construire |
 | 5 | `tranzilink_carte_transitaire_mobile` | Mobile | Page 3 — Profil public transitaire | `/transitaires/[slug]` | À construire (adapter aussi desktop) |

@@ -340,3 +340,12 @@ Suivi des abonnements actifs, paiements reçus, impayés et renouvellements. Acc
 ---
 
 *PRD — TranziLink v1.0 | Rédigé pour iziSaaS | Phase Discovery → V1*
+
+---
+
+## Addendum v2 (2026-12-24) — Plateforme Transitaire + GP / Groupage
+
+L’évolution produit vers les **2 parcours** (**Trouver un transitaire** + **Trouver un GP / groupage**), les **3 types de comptes** (`CLIENT`, `PRESTATAIRE`, `ADMIN`), la séparation **activités / modes / corridors**, les **workflows de suivi dédiés**, la navigation mobile en **5 sections**, le multilingue **FR/EN/AR (RTL)** et l’arbitrage des abonnements (`FREE / PRO / ENTREPRISE + essai 14j` vs `BASIC / PRO / PREMIUM`) sont détaillés sans supprimer l’historique ci-dessus dans :
+
+- [TRAZILINK_RECOVERY_AUDIT.md](../TRAZILINK_RECOVERY_AUDIT.md)
+- [TRAZILINK_GP_GROUPAGE_ADDENDUM.md](../TRAZILINK_GP_GROUPAGE_ADDENDUM.md)
