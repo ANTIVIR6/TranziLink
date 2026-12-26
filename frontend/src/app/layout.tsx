@@ -1,13 +1,13 @@
 import type { Metadata } from 'next';
-import { Instrument_Sans, Red_Hat_Mono, Red_Hat_Text } from 'next/font/google';
+import { Mulish, Instrument_Sans, Spline_Sans_Mono } from 'next/font/google';
 import './globals.css';
 import { ToastProvider } from '@/contexts/ToastContext';
 import { AuthProvider } from '@/contexts/AuthContext';
 
-const redHatText = Red_Hat_Text({
+const mulish = Mulish({
   subsets: ['latin'],
-  weight: ['600', '700'],
-  variable: '--font-red-hat-text',
+  weight: ['400', '600', '700'],
+  variable: '--font-mulish',
   display: 'swap',
 });
 
@@ -18,10 +18,10 @@ const instrumentSans = Instrument_Sans({
   display: 'swap',
 });
 
-const redHatMono = Red_Hat_Mono({
+const splineSansMono = Spline_Sans_Mono({
   subsets: ['latin'],
   weight: ['500', '600'],
-  variable: '--font-red-hat-mono',
+  variable: '--font-spline-sans-mono',
   display: 'swap',
 });
 
@@ -31,20 +31,24 @@ export const metadata: Metadata = {
     'Connectez votre e-commerce aux meilleurs transitaires vérifiés entre la Mauritanie, le Sénégal et l’international. Prix affichés, zones couvertes, devis rapides.',
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html
       lang="fr"
-      className={`${redHatText.variable} ${instrumentSans.variable} ${redHatMono.variable}`}
+      className={`${mulish.variable} ${instrumentSans.variable} ${splineSansMono.variable}`}
     >
       <head>
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block"
+          href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700&display=swap"
+        />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;400;500;600;700&display=swap"
+        />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&display=swap"
         />
       </head>
       <body className="bg-surface text-on-surface font-body antialiased">
